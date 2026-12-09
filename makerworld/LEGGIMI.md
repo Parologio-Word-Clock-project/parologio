@@ -1,0 +1,28 @@
+# Parologio – file per MakerWorld
+
+Mesh già pronte per creare i profili di stampa in Bambu Studio.
+Cornice e lettere hanno la **stessa origine**: caricate insieme restano allineate.
+
+| File | Parte | Filamento |
+|---|---|---|
+| `IT_frontale_cornice_NERO.stl` + `IT_frontale_lettere_BIANCO.stl` | Frontale italiano (parole extra di esempio: AUGURI / BUON NATALE / ANNO TI AMO) | nero + bianco |
+| `EN_front_frame_BLACK.stl` + `EN_front_letters_WHITE.stl` | Frontale inglese (MERRY XMAS / HAPPY NEW YEAR) | nero + bianco |
+| `retro_con_piedini_NERO.stl` | Retro con piedini e culla dell'elettronica | nero |
+| `scatola_elettronica_NERO.stl` | Scatola dell'elettronica (136 × 52 × 26 mm) | nero |
+
+## Profilo a due colori del frontale (Bambu Studio)
+1. Trascina **insieme** i due STL dello stesso frontale → alla domanda
+   «caricare come un unico oggetto con più parti?» rispondi **Sì**.
+2. Nella lista oggetti: parte *cornice* → filamento 1 (nero), parte *lettere* → filamento 2 (bianco).
+3. La faccia stampata è quella sul piatto (testo specchiato in vista dall'alto: è corretto).
+4. Impostazioni consigliate: ugello 0,4, strato 0,2, 3 perimetri, riempimento 15 %, torre di spurgo,
+   piatto texturizzato PEI per un frontale opaco. Nessun supporto.
+5. Affetta, controlla tempi e grammi, **Pubblica** (o salva il progetto .3mf e caricalo come profilo).
+
+## Profilo scocca
+Piatto 1: retro (lato LED sul piatto, piedini verso l'alto, nessun supporto).
+Piatto 2: scatola dell'elettronica (già capovolta, nessun supporto).
+
+## Ingombri
+- Frontale 232 × 232 × 18,8 mm → serve un piatto ≥ 232 mm (non entra in 180 × 180).
+- Retro 226,7 × 226,7 × 63,8 mm.
