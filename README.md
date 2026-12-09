@@ -41,5 +41,5 @@ Guida completa: [docs/GUIDA.md](docs/GUIDA.md)
 5. In *Prove e strumenti* scegli la password per gli aggiornamenti via WiFi
 
 ## Licenze
-- Firmware: [MIT](LICENSE)
+- Firmware: [GPL-3.0](LICENSE) — puoi modificarlo e ridistribuirlo, ma le versioni distribuite devono restare open source con la stessa licenza
 - CAD, STL e immagini: [CC BY-NC-SA 4.0](cad/LICENSE.md)

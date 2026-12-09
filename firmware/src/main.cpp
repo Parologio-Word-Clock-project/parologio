@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 andreasaccomani - Parologio
 // Parologio - orologio a parole 12x12 (italiano e inglese) - ESP32-C3 SuperMini + WS2812
 
 #include <Arduino.h>

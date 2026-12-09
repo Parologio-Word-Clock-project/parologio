@@ -7,4 +7,4 @@ I file in questa cartella (sorgenti OpenSCAD, STL, immagini) sono distribuiti co
 Puoi stamparli, modificarli e condividerli citando "Parologio" e il suo autore,
 non per scopi commerciali e con la stessa licenza.
 
-Il firmware (cartella `firmware/`) ha invece licenza MIT, vedi `LICENSE` nella radice.
+Il firmware (cartella `firmware/`) ha invece licenza GPL-3.0, vedi `LICENSE` nella radice.
