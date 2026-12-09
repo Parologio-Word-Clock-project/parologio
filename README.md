@@ -5,6 +5,8 @@ Orologio a parole 12×12 da stampare in 3D: l'ora si legge accendendo le parole 
 Griglia **italiana** e **inglese**, parole extra personalizzabili (nomi, auguri, feste),
 pagina di controllo dal telefono, atmosfere animate e minigiochi.
 
+- Codice, firmware e guida: [github.com/Parologio-Word-Clock-project/parologio](https://github.com/Parologio-Word-Clock-project/parologio)
+
 ![Griglie italiana e inglese](docs/griglie_it_en.png)
 
 ## Cosa fa

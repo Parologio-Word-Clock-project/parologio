@@ -3,6 +3,8 @@
 Mesh già pronte per creare i profili di stampa in Bambu Studio.
 Cornice, lettere e diffusore hanno la **stessa origine**: caricati insieme restano allineati.
 
+Firmware, guida di montaggio e file CAD: [github.com/Parologio-Word-Clock-project/parologio](https://github.com/Parologio-Word-Clock-project/parologio)
+
 | File | Parte | Filamento |
 |---|---|---|
 | `IT_frontale_cornice_NERO.stl` + `IT_frontale_lettere_TRASLUCIDO.stl` + `IT_frontale_diffusore_BIANCO.stl` | Frontale italiano (parole extra di esempio: AUGURI / BUON NATALE / ANNO TI AMO) | nero + traslucido + bianco |
