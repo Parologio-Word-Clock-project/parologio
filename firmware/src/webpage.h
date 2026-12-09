@@ -48,6 +48,7 @@ select{max-width:55%;background:#1f222b;color:var(--tx);border:1px solid var(--l
 .btn{border:0;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer;background:#262a35;color:var(--tx)}
 .btn:hover{background:#30343f}
 .btn.small{padding:6px 10px;font-size:13px}
+.btn.on{background:linear-gradient(135deg,var(--acc),#ff6a2b);color:#111;font-weight:600}
 .ldr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13.5px;padding-top:8px;border-top:1px solid var(--line)}
 .ldr b{color:var(--acc2);font-variant-numeric:tabular-nums}
 .hint{color:var(--mut);font-size:12.5px;margin-top:6px}
@@ -68,6 +69,7 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;margin-top:18px;line-
 .ex{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .ex span{flex:1;color:var(--mut);font-size:13.5px}
 input[type=text],input[type=number],input[type=password]{background:#1f222b;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
+.ex.all{flex-direction:column;align-items:stretch;border-top:0}.ex.all input{width:100%;box-sizing:border-box;letter-spacing:1px}
 .ex input{width:12.5em;text-transform:uppercase;letter-spacing:2px;font-family:ui-monospace,monospace}
 .ev{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:6px 8px}
 .ev .w{text-transform:uppercase}
@@ -95,8 +97,10 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
 
 <section class="card"><h2>Frontale e parole extra</h2>
  <div class="row"><label>Frontale stampato<small>lingua e disposizione delle lettere</small></label><select data-k="ly" id="ly"></select></div>
+ <div class="ex all"><span>Parole extra (come nel file del frontale)</span>
+  <input type="text" id="xw" placeholder="es. AUGURI BUON NATALE ANNO TI AMO"></div>
+ <div class="hint">Scrivi le stesse parole usate per stampare il frontale: si dispongono da sole nelle zone libere, "/" passa alla zona successiva. Sotto puoi correggere zona per zona; spazio = lettera di riempimento.</div>
  <div id="exBox"></div>
- <div class="hint">Scrivi le lettere delle zone extra come sono sul tuo frontale; spazio = lettera di riempimento.</div>
 </section>
 
 <section class="card"><h2>Giorni speciali</h2>
@@ -141,6 +145,8 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
  <div class="chips">
   <button class="btn" onclick="act('test?m=words')">Tutte le parole</button>
   <button class="btn" onclick="act('test?m=grid')">Cablaggio righe</button>
+  <button class="btn" id="demo1" onclick="act('test?m=demo&s=1')">Demo: 1 minuto al secondo</button>
+  <button class="btn" id="demo5" onclick="act('test?m=demo&s=5')">Demo veloce: 5 minuti al secondo</button>
   <button class="btn" onclick="act('test?m=stop')">Torna all'ora</button></div>
  <div class="row" style="margin-top:12px"><label>Password aggiornamenti WiFi<small id="otaSt"></small></label>
   <input type="password" id="op" placeholder="nuova password" style="width:10em"><button class="btn small" onclick="setOta()">Salva</button></div>
@@ -188,6 +194,16 @@ for(const id of["nf","nt"]){const s=$(`[data-k=${id}]`);for(let h=0;h<24;h++)s.a
 function toast(t){const e=$("#toast");e.textContent=T(t||"Salvato");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1300)}
 async function set(k,v){busy=1;try{const r=await fetch(`/api/set?${k}=${encodeURIComponent(v)}`);apply(await r.json());toast()}catch(e){toast("Errore")}busy=0}
 async function act(p){await fetch("/api/"+p);toast("Ok");}
+// stessa disposizione del file del frontale (parologio_frontale_pmm.scad)
+function placeWords(txt,segs){const W=txt.toUpperCase().split(/\s+/).filter(Boolean),out=segs.map(()=>""),drop=[];let z=0,pos=0;
+ for(const w of W){if(w=="/"){if(pos>0){z++;pos=0}continue}const n=[...w].length;
+  for(;;){if(z>=segs.length||Math.max(0,...segs.slice(z).map(s=>s[2]))<n){drop.push(w);break}
+   const gap=pos>0?1:0;if(pos+gap+n<=segs[z][2]){out[z]+=(gap?" ":"")+w;pos+=gap+n;break}z++;pos=0}}
+ return{out,drop}}
+async function setWords(txt){const L=S.layouts.find(l=>l.id==S.cfg.ly),r=placeWords(txt,L.seg);
+ busy=1;try{const q=r.out.map((v,i)=>`x${i}=${encodeURIComponent(v)}`).join("&");apply(await (await fetch("/api/set?"+q)).json());
+  toast(r.drop.length?T("Non entra:")+" "+r.drop.join(" "):"Salvato")}catch(e){toast("Errore")}busy=0}
+$("#xw").onchange=e=>setWords(e.target.value);
 function cal(k){set(k,S.ldr)}
 document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k;
  if(e.type=="range")e.oninput=()=>{const o=$("#v_"+k);if(o)o.textContent=e.value};
@@ -210,7 +226,9 @@ function apply(s){S=s;const c=s.cfg;useLang(s.lang);
  const ly=$("#ly");if(ly.options.length!=s.layouts.length){ly.innerHTML="";s.layouts.forEach(l=>ly.add(new Option(T(l.n),l.id)))}
  if(document.activeElement!==ly)ly.value=c.ly;
  const cs=JSON.stringify(s.cells);if(cs!=lyKey){lyKey=cs;letters(s.cells)}
- const ek=c.ly+JSON.stringify(c.ex);if(ek!=exKey&&!$("#exBox").contains(document.activeElement)){exKey=ek;exUI(s)}
+ const ek=c.ly+JSON.stringify(c.ex);if(ek!=exKey&&!$("#exBox").contains(document.activeElement)){exKey=ek;exUI(s);
+  if(document.activeElement!==$("#xw"))$("#xw").value=c.ex.map(x=>x.trim().split(/\s+/).filter(Boolean).join(" ")).filter(Boolean).join(" / ")}
+ $("#demo1").classList.toggle("on",c.demo==1);$("#demo5").classList.toggle("on",c.demo==5);
  const vk=JSON.stringify(c.ev);if(vk!=evKey&&!$("#evBox").contains(document.activeElement)){evKey=vk;evUI(c.ev)}
  $("#gameCard").style.display=c.gm?"flex":"none";$("#otaWarn").style.display=c.ota?"none":"";
  $("#otaSt").textContent=T(c.ota?"impostata":"non impostata: aggiornamenti spenti");
@@ -310,7 +328,9 @@ const EN={
 "Colore dell'ora":"Time colour",
 "Frontale e parole extra":"Front panel and extra words","Frontale stampato":"Printed front","lingua e disposizione delle lettere":"language and letter layout",
 "Italiano (prima versione: È L' in alto a destra)":"Italiano (first version: È L' top right)",
-"Scrivi le lettere delle zone extra come sono sul tuo frontale; spazio = lettera di riempimento.":"Type the letters of the extra areas exactly as printed on your front; space = filler letter.",
+"Parole extra (come nel file del frontale)":"Extra words (as in the front panel file)","es. AUGURI BUON NATALE ANNO TI AMO":"e.g. MERRY XMAS HAPPY NEW YEAR",
+"Scrivi le stesse parole usate per stampare il frontale: si dispongono da sole nelle zone libere, \"/\" passa alla zona successiva. Sotto puoi correggere zona per zona; spazio = lettera di riempimento.":"Type the same words you used to print the front: they fill the free areas by themselves, \"/\" jumps to the next area. Below you can fine-tune each area; space = filler letter.",
+"Non entra:":"Does not fit:","Demo: 1 minuto al secondo":"Demo: 1 minute per second","Demo veloce: 5 minuti al secondo":"Fast demo: 5 minutes per second",
 "Giorni speciali":"Special days","dal":"from","per":"for","giorni ·":"days ·","nessuna":"none","Tanti auguri":"Happy birthday",
 "+ Aggiungi":"+ Add",
 "Le parole devono esistere nelle zone extra. In quei giorni si accendono insieme all'ora; la melodia suona alle 10 e alle 20.":"The words must exist in the extra areas. On those days they light up together with the time; the melody plays at 10:00 and 20:00.",

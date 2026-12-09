@@ -15,10 +15,12 @@ pagina di controllo dal telefono, atmosfere animate e minigiochi.
 - **Atmosfere**: caminetto, neve, pioggia digitale, cielo stellato, aurora
 - **Minigiochi** (serpente, blocchi, mattoni) con il telefono come joystick
 - Sensore **touch** per cambiare atmosfera o spegnere
+- **Modalità demo** (1 o 5 minuti al secondo) per foto e video
 
 ## Struttura
 ```
-cad/        frontale parametrico OpenSCAD (lingua + parole extra) e scatola
+cad/        parologio_frontale_pmm.scad: frontale per MakerWorld (Parametric Model Maker)
+            parologio.scad: tutte le parti (frontale, scatola, retro)
 firmware/   progetto PlatformIO per ESP32-C3 SuperMini
 docs/       guida di montaggio, schema dei collegamenti
 ```
@@ -35,7 +37,7 @@ Guida completa: [docs/GUIDA.md](docs/GUIDA.md)
 1. Installa [PlatformIO](https://platformio.org/) (estensione di VS Code)
 2. Primo caricamento via cavo USB: ambiente `supermini` → Upload
 3. Al primo avvio collegati alla rete WiFi **Parologio** e scegli la tua rete di casa
-4. Apri `http://parologio.local`, imposta **Frontale stampato** e le **parole extra** come sul tuo frontale
+4. Apri `http://parologio.local`, imposta **Frontale stampato** e scrivi le **parole extra** uguali a quelle usate per stampare il frontale (si dispongono allo stesso modo)
 5. In *Prove e strumenti* scegli la password per gli aggiornamenti via WiFi
 
 ## Licenze

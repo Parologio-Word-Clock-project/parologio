@@ -378,10 +378,15 @@ void drawClock(const struct tm &t, bool withScene, int only = -1) {
 // ---------------------------------------------------------------
 //  Animazioni e modalita' di prova
 // ---------------------------------------------------------------
-enum Mode : uint8_t { MODE_CLOCK, MODE_PREVIEW_SPECIAL, MODE_TEST_WORDS, MODE_TEST_GRID, MODE_GAME };
+enum Mode : uint8_t { MODE_CLOCK, MODE_PREVIEW_SPECIAL, MODE_TEST_WORDS, MODE_TEST_GRID, MODE_GAME, MODE_DEMO };
 Mode mode = MODE_CLOCK;
 uint32_t modeStart = 0;
 int previewEvent = -1;
+// Modalita' demo (per video e foto): l'ora avanza di demoStep minuti ogni secondo
+uint8_t demoStep = 1;
+time_t demoBase = 0;
+const uint32_t DEMO_MAX_MS = 30UL * 60UL * 1000UL;   // dopo 30 minuti torna da sola all'ora vera
+time_t demoNow() { return demoBase + (time_t)((millis() - modeStart) / 1000) * 60 * demoStep; }
 uint32_t hourAnimUntil = 0;
 
 void drawHourAnimation() {
@@ -503,6 +508,12 @@ void handleState() {
   localtime_r(&now, &t);
   char ts[24];
   if (timeValid()) strftime(ts, sizeof(ts), "%H:%M:%S", &t); else strcpy(ts, "ora non sincronizzata");
+  if (mode == MODE_DEMO) {
+    time_t d = demoNow();
+    struct tm dt;
+    localtime_r(&d, &dt);
+    strftime(ts, sizeof(ts), "%H:%M demo", &dt);
+  }
 
   String j;
   j.reserve(5000);
@@ -516,6 +527,7 @@ void handleState() {
   j += ",\"no\":" + String(cfg.nightOn) + ",\"nf\":" + String(cfg.nightFrom) + ",\"nt\":" + String(cfg.nightTo) + ",\"nl\":" + String(cfg.nightLevel);
   j += ",\"snd\":" + String(cfg.sound) + ",\"ha\":" + String(cfg.hourAnim) + ",\"fd\":" + String(cfg.fade);
   j += ",\"gm\":" + String(cfg.games) + ",\"ota\":" + String(cfg.otaPass.length() ? 1 : 0);
+  j += ",\"demo\":" + String(mode == MODE_DEMO ? demoStep : 0);
   j += ",\"ly\":\"" + String(LAYOUTS[cfg.layout].id) + "\",\"ex\":[";
   for (uint8_t i = 0; i < 5; i++) j += String(i ? "," : "") + "\"" + cfg.extra[i] + "\"";
   j += "],\"ev\":[";
@@ -610,6 +622,14 @@ void handleTest() {
   player.stop();
   if (m == "words") mode = MODE_TEST_WORDS;
   else if (m == "grid") mode = MODE_TEST_GRID;
+  else if (m == "demo") {
+    // parte dall'ora vera (o dalle 10:00 se non e' ancora sincronizzata), al minuto tondo
+    demoStep = server.arg("s").toInt() == 5 ? 5 : 1;
+    time_t now = time(nullptr);
+    if (!timeValid()) now = 1767258000;   // 1 gennaio 2026, 10:00
+    demoBase = now - now % 60;
+    mode = MODE_DEMO;
+  }
   else mode = MODE_CLOCK;
   modeStart = millis();
   server.send(200, "text/plain", "ok");
@@ -724,7 +744,7 @@ void loop() {
   nightNow = cfg.nightOn && timeValid() &&
              (cfg.nightFrom <= cfg.nightTo ? (t.tm_hour >= cfg.nightFrom && t.tm_hour < cfg.nightTo)
                                            : (t.tm_hour >= cfg.nightFrom || t.tm_hour < cfg.nightTo));
-  blendFrames = cfg.fade && mode == MODE_CLOCK;
+  blendFrames = cfg.fade && (mode == MODE_CLOCK || mode == MODE_DEMO);
 
   // eventi allo scoccare del minuto
   if (timeValid() && t.tm_min != lastMinute) {
@@ -743,6 +763,14 @@ void loop() {
     case MODE_PREVIEW_SPECIAL: {
       drawClock(t, true, previewEvent);
       if (millis() - modeStart > 20000) mode = MODE_CLOCK;
+      break;
+    }
+    case MODE_DEMO: {
+      time_t d = demoNow();
+      struct tm dt;
+      localtime_r(&d, &dt);
+      drawClock(dt, true);
+      if (millis() - modeStart > DEMO_MAX_MS) mode = MODE_CLOCK;
       break;
     }
     case MODE_GAME:
