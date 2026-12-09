@@ -1,4 +1,4 @@
-# Parologio — word clock italiano 12×12
+# Parologio — word clock 12×12 (italiano e inglese)
 
 ## 1. Cosa serve
 
@@ -42,31 +42,35 @@
 
 ## 2. Stampa (Bambu Lab A2L + AMS)
 
-Gli STL si esportano da `cad/parologio.scad` (menu `part`): telaio, lettere, diffusore, retro, scatola.
-In `makerworld/` trovi già pronti il frontale a **3 colori** (cornice nera, lettere traslucide, diffusore bianco), il retro e la scatola.
+In `makerworld/` trovi già pronti il frontale a **3 colori** (cornice nera, lettere traslucide, diffusore bianco),
+in italiano (`IT_frontale_*.stl`) e in inglese (`EN_front_*.stl`), il retro (`retro_con_piedini_NERO.stl`)
+e la scatola (`scatola_elettronica_NERO.stl`). I profili di stampa pronti sono su
+[MakerWorld](https://makerworld.com/it/models/3780685-parologio-parametric-12x12-word-clock-esp32).
+Per un frontale con parole extra tue usa `cad/parologio_frontale_pmm.scad` (anche dal *Parametric Model Maker*
+di MakerWorld); tutte le parti si esportano anche da `cad/parologio.scad` (menu `part`).
 Misure da controllare **prima** di stampare il frontale:
 - **12 LED della tua striscia devono misurare 200 mm** (passo 16,67 mm);
 - **larghezza della striscia ≈ 10 mm** (se è diversa cambia `strip_w` nel file `.scad`).
 
 ### Frontale (3 parti in un unico oggetto)
-1. In Bambu Studio importa **insieme** `telaio.stl`, `lettere.stl`, `diffusore.stl`.
+1. In Bambu Studio importa **insieme** i tre STL del frontale (cornice, lettere, diffusore).
 2. Alla domanda *"Caricare come singolo oggetto con più parti?"* rispondi **Sì**.
 3. Assegna i filamenti:
-   - `telaio` → **nero** (PLA opaco)
-   - `lettere` → **trasparente** (PLA/PETG trasparente; in alternativa bianco)
-   - `diffusore` → **bianco**
+   - cornice → **nero** (PLA opaco)
+   - lettere → **traslucido** (PLA/PETG trasparente; in alternativa bianco)
+   - diffusore → **bianco**
 4. Il frontale è già orientato **a faccia in giù**: le lettere si leggono dal lato piatto sul piano.
    Usa il piatto **texturizzato** per una finitura opaca senza riflessi.
 5. Impostazioni: strato 0,2 mm, 3 perimetri, riempimento 15%, **nessun supporto**, torre di spurgo sì.
    I cambi colore avvengono solo nei primi 12 strati: il resto è tutto nero.
 
 ### Retro
-`retro.stl` — lato LED appoggiato sul piano (le linee guida incise restano sotto), nessun supporto.
+`retro_con_piedini_NERO.stl` — lato LED appoggiato sul piano (le linee guida incise restano sotto), nessun supporto.
 I due **piedini da scrivania** sono stampati insieme al retro (pinne verticali, nessuno sbalzo).
 Per la versione da muro: nel file `.scad` metti `montaggio = "muro";` e riesporta retro e scatola.
 
 ### Scatola elettronica
-`scatola.stl` — già capovolta (il "tetto" sul piano), nessun supporto.
+`scatola_elettronica_NERO.stl` — già capovolta (il "tetto" sul piano), nessun supporto.
 
 ---
 
@@ -127,9 +131,12 @@ Da sinistra: **E**mettitore – **B**ase – **C**ollettore.
 ## 4. Montaggio
 
 ### Prima di tutto: prova su breadboard
-1. Carica il firmware sull'ESP32 (sezione 5) **prima** di saldarlo a qualsiasi cosa.
+1. Carica il firmware sull'ESP32 **prima** di saldarlo a qualsiasi cosa: basta l'ESP32 nudo collegato
+   al PC con un cavo USB-C nella sua presa (vedi *5. Firmware → Primo caricamento*).
+   Se il caricamento riesce, la scheda è buona: solo allora inizia a saldare.
 2. Su breadboard collega ESP32 + LED sacrificale + uno spezzone di 3–4 LED.
-   All'accensione devi vedere la sequenza rossa/verde del test.
+   All'accensione si accendono le righe una alla volta (primo LED rosso, gli altri verdi):
+   è il test di avvio. Con uno spezzone corto vedi solo i primi LED, va bene così.
 
 ### Striscia sul retro
 1. Taglia **12 pezzi da 12 LED** sulle piazzole di rame (+ 1 LED singolo per il sacrificale).
@@ -171,13 +178,20 @@ l'altro seguendo la serpentina, dal basso a sinistra fino in alto. Se una riga v
 
 ## 5. Firmware
 
-### Primo caricamento (via USB-C dell'ESP32)
+### Primo caricamento (via USB-C dell'ESP32, prima di saldare)
+Va fatto una volta sola, con l'ESP32 ancora **nudo**: niente fili saldati, niente breadboard.
 1. Installa **Visual Studio Code** + estensione **PlatformIO**.
-2. Apri la cartella `firmware/`.
-3. Collega l'ESP32 al PC (con il modulo USB-C di alimentazione **scollegato**).
+2. Scarica il repository (pulsante *Code → Download ZIP* su GitHub, oppure `git clone`) e apri la cartella `firmware/`.
+   Al primo avvio PlatformIO scarica da solo le librerie e la piattaforma ESP32: serve qualche minuto.
+3. Collega l'ESP32 al PC con un cavo USB-C **dati** (alcuni cavi caricano soltanto: se il PC non vede nulla, cambia cavo).
 4. Barra in basso di PlatformIO: **ambiente `supermini` → Upload**
    (oppure da terminale `pio run -e supermini -t upload`).
    Se non lo riconosce: tieni premuto **BOOT**, premi e rilascia **RESET**, rilascia BOOT e riprova.
+5. A fine caricamento compare **SUCCESS**. Se vuoi, prova subito il WiFi (vedi *Primo avvio*): l'ESP32 da solo
+   crea già la rete `Parologio`.
+
+> Se devi ricaricare via cavo a orologio montato, **scollega prima l'alimentatore** della presa USB-C della scatola:
+> non alimentare l'ESP32 da due parti insieme. Di solito però non serve: gli aggiornamenti successivi passano via WiFi.
 
 ### Primo avvio
 1. Gli angoli lampeggiano **viola**: cerca col telefono la rete WiFi **`Parologio`**.
@@ -185,22 +199,48 @@ l'altro seguendo la serpentina, dal basso a sinistra fino in alto. Se una riga v
 3. Gli angoli diventano **blu** (sincronizzazione ora) e poi compare l'ora.
 
 ### Pagina di controllo: `http://parologio.local`
-- **Colori:** fisso, uno per parola, arcobaleno; colore dell'ora e degli auguri.
-- **Luminosità automatica:** leggi i mV della fotoresistenza a luce spenta e accesa e inseriscili
-  come "stanza buia" e "stanza luminosa".
-- **Melodie:** "Tanti auguri" o "Jingle Bells" nei giorni speciali, alle **10:00 e alle 20:00**.
-- **Prove:** pulsanti per vedere subito ogni giorno speciale, tutte le parole, il cablaggio.
+Le sezioni si aprono e si chiudono toccando il titolo. La pagina è in italiano o in inglese, secondo il frontale scelto.
+- **Atmosfera:** sfondo animato sotto le parole (caminetto, neve, pioggia digitale, cielo stellato, aurora) e sua intensità.
+- **Colore delle parole:** fisso, uno per parola (con palette), arcobaleno, fiamma.
+- **Frontale e parole extra:** lingua del frontale e le stesse parole extra usate per stamparlo.
+- **Giorni speciali:** in quei giorni le parole scelte si accendono insieme all'ora, con colore e melodia
+  ("Tanti auguri" o "Jingle Bells", alle **10:00 e alle 20:00**). Per un compleanno aggiungi un giorno speciale
+  con la data e la melodia "Tanti auguri". Il pulsante ▶ lo mostra subito.
+- **Luminosità automatica:** a luce spenta premi «buio», a luce accesa «luce»: l'orologio si tara da solo.
+- **Notte:** orari in cui resta acceso solo con l'ora, più tenue (0 = spento).
+- **Altro:** animazione allo scoccare dell'ora (arcobaleno, fuochi d'artificio, onde, spirale, coriandoli,
+  tenda colorata, cuore, a sorpresa; ▶ per provarla), dissolvenza tra i minuti, giochi.
+- **Prove e strumenti:** tutte le parole, cablaggio righe, modalità demo, password degli aggiornamenti via WiFi.
 
 ### Tasto touch
 Il TTP223 sente il dito attraverso la plastica: va incollato **dentro**, dietro la cornice in basso del frontale, senza fori.
 Con un pulsante meccanico verso GND metti `BUTTON_ACTIVE_HIGH 0` in `config.h`.
 
-- pressione breve: cambia modalità colore (o ferma la melodia);
+- tocco breve: atmosfera successiva (oppure ferma la melodia, esce dal gioco, riaccende il display);
+- **2 secondi**: spegne / riaccende il display;
 - **5 secondi**: cancella il WiFi salvato e riapre `Parologio`.
 
 ### Aggiornamenti successivi senza aprire l'orologio
-Ambiente **`ota`** → Upload. Prima scegli la password degli aggiornamenti nella pagina dell'orologio (Prove e strumenti) e scrivila in `platformio.ini` (`--auth=`).
+1. Nella pagina dell'orologio, *Prove e strumenti*, scegli la **password degli aggiornamenti** (almeno 4 caratteri).
+   Finché non la scegli gli aggiornamenti via WiFi sono spenti.
+2. Nella cartella `firmware/` crea un file **`personal.ini`** (è escluso da git, così la password non finisce online):
+   ```ini
+   [env:ota]
+   upload_port = parologio.local
+   upload_flags =
+       --auth=LA_TUA_PASSWORD
+       --host_port=34500
+   ```
+   Se `parologio.local` non viene trovato, al posto suo scrivi l'indirizzo IP dell'orologio (lo vedi nel router).
+3. PC e orologio sulla stessa rete WiFi: **ambiente `ota` → Upload** (oppure `pio run -e ota -t upload`).
+   Le impostazioni salvate nell'orologio (colori, parole extra, giorni speciali) restano.
+   Se il caricamento si ferma subito, il firewall di Windows può bloccare la porta 34500: consenti l'accesso a Python.
 
 ### Personalizzazioni rapide (`firmware/src/`)
-- `layout.h` → date, parole e melodie dei giorni speciali, ore della melodia.
-- `config.h` → pin, verso del cablaggio, limite di corrente, fuso orario.
+Parole extra, giorni speciali e colori si cambiano dalla pagina web: non serve toccare il codice.
+- `config.h` → pin, verso del cablaggio, limite di corrente, fuso orario, server dell'ora, test di avvio.
+- `layout.h` → griglie delle lettere (italiano e inglese) e posizione delle zone extra.
+- `main.cpp` → ore in cui suona la melodia (`MELODY_HOURS`, di serie 10 e 20) e valori iniziali.
+- **Valori iniziali tuoi** (parole extra, giorni speciali, frontale già scelti al primo avvio): crea
+  `firmware/src/personal_defaults.h` (escluso da git) con `DEFAULT_LAYOUT`, `DEFAULT_EXTRA`, `DEFAULT_EVENTS`
+  e `DEFAULT_OTA_PASS`, sul modello di quelli all'inizio di `main.cpp`.
