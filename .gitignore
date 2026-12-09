@@ -1,0 +1,6 @@
+# build
+firmware/.pio/
+.vscode/
+# dati personali: mai nel repository
+firmware/src/personal_defaults.h
+firmware/personal.ini

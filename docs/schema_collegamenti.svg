@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1020" width="1500" height="1020">
+<rect width="1500" height="1020" fill="white"/>
+<text x="750.0" y="44.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">Word Clock – schema dei collegamenti</text>
+<text x="750.0" y="76.0" font-size="18" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">▲ +5V = collegato al VBUS del modulo USB-C      ⏚ = massa comune (GND)</text>
+<rect x="40" y="150" width="200" height="170" rx="10" fill="#f3f6fa" stroke="#222" stroke-width="3"/>
+<text x="140.0" y="180.0" font-size="19" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">Modulo USB-C</text>
+<text x="140.0" y="203.75" font-size="19" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">DAOKAI</text>
+<polyline points="240,230 290,230" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<text x="258" y="222.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">V</text>
+<polyline points="290,230 290,208" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="278,208 302,208 290,190" fill="#d32f2f"/>
+<text x="290" y="182.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+5V</text>
+<polyline points="240,290 290,290" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="258" y="282.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">G</text>
+<polyline points="290,290 290,308" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="276.0,308 304.0,308" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="281.0,315 299.0,315" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="286.0,322 294.0,322" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="140" y="345.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">D+ / D- non collegati</text>
+<polyline points="140,430 140,408" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="128,408 152,408 140,390" fill="#d32f2f"/>
+<text x="140" y="382.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+5V</text>
+<polyline points="140,430 140,470" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="112,470 168,470" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<path d="M 112 488 Q 140 478 168 488" fill="none" stroke="#222" stroke-width="5"/>
+<polyline points="140,484 140,530" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="140,530 140,548" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="126.0,548 154.0,548" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="131.0,555 149.0,555" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="136.0,562 144.0,562" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="180" y="470.0" font-size="22" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+</text>
+<text x="180" y="500.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">2 × 100 µF</text>
+<text x="180" y="520.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">in parallelo</text>
+<text x="180" y="545.0" font-size="15" text-anchor="start" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">(riga bianca = –)</text>
+<rect x="470" y="190" width="240" height="520" rx="10" fill="#e8f0fe" stroke="#222" stroke-width="3"/>
+<text x="590.0" y="220.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">ESP32-C3</text>
+<text x="590.0" y="245.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">SuperMini</text>
+<circle cx="470" cy="300" r="6" fill="#222"/>
+<text x="484" y="306.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">5V</text>
+<circle cx="470" cy="370" r="6" fill="#222"/>
+<text x="484" y="376.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">G</text>
+<circle cx="470" cy="560" r="6" fill="#222"/>
+<text x="484" y="566.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">3.3</text>
+<circle cx="470" cy="660" r="6" fill="#222"/>
+<text x="484" y="666.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">3</text>
+<circle cx="710" cy="300" r="6" fill="#222"/>
+<text x="696" y="306.0" font-size="18" text-anchor="end" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">10</text>
+<circle cx="710" cy="520" r="6" fill="#222"/>
+<text x="696" y="526.0" font-size="18" text-anchor="end" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">4</text>
+<circle cx="710" cy="640" r="6" fill="#222"/>
+<text x="696" y="646.0" font-size="18" text-anchor="end" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">1</text>
+<polyline points="470,300 420,300" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="420,300 420,278" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="408,278 432,278 420,260" fill="#d32f2f"/>
+<text x="420" y="252.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+5V</text>
+<polyline points="470,370 420,370" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="420,370 420,388" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="406.0,388 434.0,388" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="411.0,395 429.0,395" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="416.0,402 424.0,402" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="470,560 380,560 380,600" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<rect x="364" y="600" width="32" height="60" rx="14" fill="#ffe0b2" stroke="#222" stroke-width="3"/>
+<path d="M 370 612 L 390 622 L 370 632 L 390 642 L 370 652" fill="none" stroke="#c62828" stroke-width="2"/>
+<text x="352" y="628.0" font-size="16" text-anchor="end" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">Fotoresistenza</text>
+<text x="352" y="648.0" font-size="16" text-anchor="end" font-weight="normal" fill="#222" font-family="Arial, Helvetica, sans-serif">5528</text>
+<polyline points="380,660 380,700" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="380" cy="700" r="6" fill="#1565c0"/>
+<polyline points="470,660 440,660 440,700 380,700" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="380,700 380,740.0" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="380,820.0 380,860" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="366" y="740.0" width="28" height="80" fill="#fff6d5" stroke="#222" stroke-width="3"/>
+<text x="292" y="786.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">10 kΩ</text>
+<polyline points="380,860 380,878" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="366.0,878 394.0,878" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="371.0,885 389.0,885" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="376.0,892 384.0,892" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="930" y="230" width="190" height="150" rx="10" fill="#fdecea" stroke="#222" stroke-width="3"/>
+<text x="1025.0" y="260.0" font-size="19" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">LED</text>
+<text x="1025.0" y="283.75" font-size="19" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">sacrificale</text>
+<text x="1025" y="330.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">(1 LED tagliato)</text>
+<circle cx="930" cy="300" r="6" fill="#222"/>
+<text x="940" y="318.0" font-size="15" text-anchor="start" font-weight="normal" fill="#222" font-family="Arial, Helvetica, sans-serif">Din</text>
+<polyline points="710,300 780.0,300" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="860.0,300 930,300" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="780.0" y="286" width="80" height="28" fill="#fff6d5" stroke="#222" stroke-width="3"/>
+<text x="820.0" y="276.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">330 Ω</text>
+<polyline points="1025,150 1025,174.0" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1025,206.0 1025,230" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1009,174.0 1041,174.0 1025,204.0" fill="#555"/>
+<polyline points="1009,206.0 1041,206.0" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<text x="999" y="196.0" font-size="16" text-anchor="end" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">1N4007</text>
+<text x="999" y="216.0" font-size="16" text-anchor="end" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">riga grigia → LED</text>
+<polyline points="1025,150 1025,128" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1013,128 1037,128 1025,110" fill="#d32f2f"/>
+<text x="1025" y="102.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+5V</text>
+<circle cx="1025" cy="380" r="6" fill="#222"/>
+<polyline points="1025,380 1025,405" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1025,405 1025,423" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1011.0,423 1039.0,423" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1016.0,430 1034.0,430" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1021.0,437 1029.0,437" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1010" y="375.0" font-size="14" text-anchor="end" font-weight="normal" fill="#222" font-family="Arial, Helvetica, sans-serif">GND</text>
+<circle cx="1025" cy="230" r="6" fill="#222"/>
+<text x="1035" y="222.0" font-size="14" text-anchor="start" font-weight="normal" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">5V</text>
+<circle cx="1120" cy="300" r="6" fill="#222"/>
+<text x="1110" y="318.0" font-size="15" text-anchor="end" font-weight="normal" fill="#222" font-family="Arial, Helvetica, sans-serif">DO</text>
+<rect x="1210" y="200" width="110" height="210" rx="10" fill="#eeeeee" stroke="#222" stroke-width="3"/>
+<text x="1265.0" y="230.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">JST</text>
+<text x="1265.0" y="252.5" font-size="18" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">3 poli</text>
+<polyline points="1120,300 1210,300" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>
+<text x="1165" y="290.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#2e7d32" font-family="Arial, Helvetica, sans-serif">verde</text>
+<polyline points="1210,255 1175,255" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1175,255 1175,233" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1163,233 1187,233 1175,215" fill="#d32f2f"/>
+<text x="1175" y="207.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+5V</text>
+<text x="1150" y="262.0" font-size="15" text-anchor="end" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">rosso</text>
+<polyline points="1210,360 1175,360" fill="none" stroke="#777" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1175,360 1175,378" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1161.0,378 1189.0,378" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1166.0,385 1184.0,385" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1171.0,392 1179.0,392" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1150" y="368.0" font-size="15" text-anchor="end" font-weight="bold" fill="#777" font-family="Arial, Helvetica, sans-serif">bianco</text>
+<polyline points="1320,255 1370,255" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1320,300 1370,300" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="1320,360 1370,360" fill="none" stroke="#777" stroke-width="4" stroke-linejoin="round"/>
+<rect x="1370" y="200" width="115" height="210" rx="10" fill="#fff8e1" stroke="#222" stroke-width="3"/>
+<text x="1427.5" y="230.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">MATRICE</text>
+<text x="1427.5" y="251.25" font-size="17" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">12×12</text>
+<text x="1427" y="300.0" font-size="22" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">IN</text>
+<text x="1427" y="330.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">in basso</text>
+<text x="1427" y="347.5" font-size="14" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">a sinistra</text>
+<text x="1427" y="395.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">5V · Din · GND</text>
+<polyline points="1120,520 1120,498" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1108,498 1132,498 1120,480" fill="#d32f2f"/>
+<text x="1120" y="472.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f" font-family="Arial, Helvetica, sans-serif">+5V</text>
+<polyline points="1120,520 1120,545" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1120" cy="575" r="30" fill="#e0e0e0" stroke="#222" stroke-width="3"/>
+<text x="1120" y="581.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">BZ</text>
+<text x="1255" y="548.0" font-size="16" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">Buzzer passivo</text>
+<text x="1255" y="568.0" font-size="15" text-anchor="start" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">(+ verso il +5V)</text>
+<polyline points="1120,605 1120,650" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1120,535 1230,535 1230,560" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1120,640 1230,640 1230,610" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1214,610 1246,610 1230,582" fill="#555"/>
+<polyline points="1214,580 1246,580" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<text x="1255" y="620.0" font-size="15" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">1N4148</text>
+<text x="1255" y="638.0" font-size="14" text-anchor="start" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">riga verso +</text>
+<circle cx="1110" cy="700" r="38" fill="none" stroke="#222" stroke-width="3"/>
+<polyline points="1092,676 1092,724" fill="none" stroke="#222" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1092,690 1120,665 1120,650 1120,650" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1092,710 1120,735 1120,780" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1108,722 1120,735 1104,736" fill="#222"/>
+<polyline points="1120,780 1120,798" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1106.0,798 1134.0,798" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1111.0,805 1129.0,805" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1116.0,812 1124.0,812" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<text x="1175" y="698.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">2N3904</text>
+<text x="1175" y="718.0" font-size="14" text-anchor="start" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">C in alto · E in basso</text>
+<polyline points="710,520 825.0,520" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="905.0,520 1020,520" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="825.0" y="506" width="80" height="28" fill="#fff6d5" stroke="#222" stroke-width="3"/>
+<text x="865.0" y="496.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">1 kΩ</text>
+<polyline points="1020,520 1020,700 1092,700" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="710,640 800,640" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<rect x="800" y="605" width="210" height="95" rx="10" fill="#f3f6fa" stroke="#222" stroke-width="3"/>
+<text x="905.0" y="635.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#222" font-family="Arial, Helvetica, sans-serif">Touch TTP223</text>
+<text x="905" y="660.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">I/O → pin 1</text>
+<text x="905" y="684.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">VCC → 3.3 V · GND → GND</text>
+<text x="905" y="725.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#777" font-family="Arial, Helvetica, sans-serif">incollato dietro la cornice</text>
+<rect x="40" y="910" width="1420" height="90" rx="10" fill="#f7f7f7" stroke="#ccc"/>
+<text x="60" y="940.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222" font-family="Arial, Helvetica, sans-serif">• Non usare i pin 2, 8, 9 dell'ESP32.   • Il LED sacrificale resta sempre spento: rigenera il segnale a 5 V.   • Tutti i GND sono collegati insieme.</text>
+<text x="60" y="968.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222" font-family="Arial, Helvetica, sans-serif">• Fili rosso/bianco in più del cavetto JST: isolali con la guaina.   • Prima di chiudere: parologio.local → "Cablaggio righe".</text>
+</svg>
