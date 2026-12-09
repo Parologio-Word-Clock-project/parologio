@@ -19,6 +19,7 @@
 #include "effects.h"
 #include "webpage.h"
 #include "games.h"
+#include "hour_anims.h"
 
 // Valori iniziali personali (file NON pubblicato, vedi .gitignore)
 #if __has_include("personal_defaults.h")
@@ -60,7 +61,7 @@ struct Settings {
   uint8_t bMin = 6, bMax = 160, bManual = 90;
   uint16_t ldrDark = 150, ldrBright = 2200;  // mV letti dalla fotoresistenza
   bool sound = true;
-  bool hourAnim = true;
+  uint8_t hourAnim = hanim::RAINBOW;   // animazione allo scoccare dell'ora (0 = nessuna)
   uint8_t scene = SC_NONE;     // atmosfera di sfondo
   uint8_t palette = 0;         // palette per "un colore per parola"
   uint8_t sceneLevel = 30;     // % di intensita' dello sfondo rispetto alle parole
@@ -140,7 +141,7 @@ void loadSettings() {
   cfg.ldrDark    = prefs.getUShort("ld", cfg.ldrDark);
   cfg.ldrBright  = prefs.getUShort("lb", cfg.ldrBright);
   cfg.sound      = prefs.getBool("snd", cfg.sound);
-  cfg.hourAnim   = prefs.getBool("ha", cfg.hourAnim);
+  cfg.hourAnim   = prefs.getUChar("ha", cfg.hourAnim);   // le versioni vecchie salvavano un si/no: 1 = arcobaleno
   cfg.scene      = prefs.getUChar("sc", cfg.scene);
   cfg.palette    = prefs.getUChar("pl", cfg.palette);
   if (cfg.palette >= PALETTE_COUNT) cfg.palette = 0;
@@ -179,7 +180,7 @@ void saveSettings() {
   prefs.putUShort("ld", cfg.ldrDark);
   prefs.putUShort("lb", cfg.ldrBright);
   prefs.putBool("snd", cfg.sound);
-  prefs.putBool("ha", cfg.hourAnim);
+  prefs.putUChar("ha", cfg.hourAnim);
   prefs.putUChar("sc", cfg.scene);
   prefs.putUChar("pl", cfg.palette);
   prefs.putUChar("sl", cfg.sceneLevel);
@@ -389,14 +390,6 @@ uint8_t demoStep = 1;
 time_t demoBase = 0;
 const uint32_t DEMO_MAX_MS = 30UL * 60UL * 1000UL;   // dopo 30 minuti torna da sola all'ora vera
 time_t demoNow() { return demoBase + (time_t)((millis() - modeStart) / 1000) * 60 * demoStep; }
-uint32_t hourAnimUntil = 0;
-
-void drawHourAnimation() {
-  // onda arcobaleno diagonale
-  uint8_t base = millis() / 8;
-  for (uint8_t y = 0; y < GRID_H; y++)
-    for (uint8_t x = 0; x < GRID_W; x++) frame[y][x] = CHSV(base + (x + y) * 12, 255, 200);
-}
 
 void drawWaiting(bool portal) {
   // in attesa dell'ora: angoli che pulsano (blu = cerco WiFi, viola = portale di configurazione)
@@ -599,7 +592,7 @@ void handleSet() {
   if (has("nt"))   cfg.nightTo = constrain(num("nt"), 0, 23);
   if (has("nl"))   cfg.nightLevel = constrain(num("nl"), 0, 255);
   if (has("snd"))  cfg.sound = num("snd");
-  if (has("ha"))   cfg.hourAnim = num("ha");
+  if (has("ha"))   cfg.hourAnim = constrain(num("ha"), 0, hanim::COUNT - 1);
   if (has("fd"))   cfg.fade = num("fd");
   if (has("gm"))   cfg.games = num("gm");
   if (has("ly")) for (uint8_t i = 0; i < LAYOUT_COUNT; i++) if (server.arg("ly") == LAYOUTS[i].id) cfg.layout = i;
@@ -624,6 +617,12 @@ void handleTest() {
   player.stop();
   if (m == "words") mode = MODE_TEST_WORDS;
   else if (m == "grid") mode = MODE_TEST_GRID;
+  else if (m == "hour") {
+    // prova di un'animazione dell'ora (k = quale, altrimenti quella scelta)
+    int k = server.hasArg("k") ? server.arg("k").toInt() : cfg.hourAnim;
+    mode = MODE_CLOCK;
+    hanim::begin(k > 0 ? k : hanim::RAINBOW);
+  }
   else if (m == "demo") {
     // parte dall'ora vera (o dalle 10:00 se non e' ancora sincronizzata), al minuto tondo
     demoStep = server.arg("s").toInt() == 5 ? 5 : 1;
@@ -751,7 +750,7 @@ void loop() {
   // eventi allo scoccare del minuto
   if (timeValid() && t.tm_min != lastMinute) {
     if (lastMinute >= 0 && t.tm_min == 0) {
-      if (cfg.hourAnim && !nightNow && displayOn) hourAnimUntil = millis() + 4000;
+      if (cfg.hourAnim && !nightNow && displayOn && mode == MODE_CLOCK) hanim::begin(cfg.hourAnim);
       if (cfg.sound && !nightNow && mode != MODE_GAME)
         for (uint8_t mh : MELODY_HOURS)
           if (t.tm_hour == mh)
@@ -771,7 +770,10 @@ void loop() {
       time_t d = demoNow();
       struct tm dt;
       localtime_r(&d, &dt);
-      drawClock(dt, true);
+      static int demoHour = -1;
+      if (dt.tm_min == 0 && dt.tm_hour != demoHour && cfg.hourAnim && millis() - modeStart > 500) hanim::begin(cfg.hourAnim);
+      demoHour = dt.tm_min == 0 ? dt.tm_hour : -1;
+      if (hanim::active()) hanim::draw(frame); else drawClock(dt, true);
       if (millis() - modeStart > DEMO_MAX_MS) mode = MODE_CLOCK;
       break;
     }
@@ -799,7 +801,7 @@ void loop() {
     }
     default:
       if (!timeValid()) drawWaiting(wm.getConfigPortalActive());
-      else if (millis() < hourAnimUntil) drawHourAnimation();
+      else if (hanim::active()) hanim::draw(frame);
       else if (!displayOn || (nightNow && cfg.nightLevel == 0)) clearFrame();
       else drawClock(t, !nightNow);
   }

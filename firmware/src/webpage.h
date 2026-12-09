@@ -55,6 +55,13 @@ select{max-width:55%;background:#1f222b;color:var(--tx);border:1px solid var(--l
 .ldr b{color:var(--acc2);font-variant-numeric:tabular-nums}
 .hint{color:var(--mut);font-size:12.5px;margin-top:6px}
 details summary{cursor:pointer;color:var(--mut);list-style:none}
+details.card>summary{display:flex;align-items:center;justify-content:space-between;margin:-14px -16px;padding:14px 16px}
+details.card>summary h2{margin:0}
+details.card>summary:after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:.2s;margin:-4px 4px 0}
+details.card[open]>summary:after{transform:rotate(-135deg);margin-top:4px}
+details.card[open]>summary{margin-bottom:-4px}
+details.sub{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+details.sub>summary{font-size:13.5px;padding:4px 0}details.sub[open]>summary{margin-bottom:4px}
 details summary::-webkit-details-marker{display:none}
 details[open] summary{margin-bottom:10px}
 footer{color:var(--mut);font-size:12.5px;text-align:center;margin-top:18px;line-height:1.7}
@@ -73,7 +80,14 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;margin-top:18px;line-
 input[type=text],input[type=number],input[type=password]{background:#1f222b;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
 .ex.all{flex-direction:column;align-items:stretch;border-top:0}.ex.all input{width:100%;box-sizing:border-box;letter-spacing:1px}
 .ex input{width:12.5em;text-transform:uppercase;letter-spacing:2px;font-family:ui-monospace,monospace}
-.ev{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+.ev{border-top:1px solid var(--line);padding:9px 0}
+.ev>summary{display:flex;align-items:center;gap:10px;color:var(--tx)}
+.ev>summary .dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.ev>summary b{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.5px}
+.ev>summary span{color:var(--mut);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev[open]>summary{margin-bottom:8px}
+.evb{display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+.evh{color:var(--mut);font-size:12.5px;padding:2px 0 4px}
 .ev .w{text-transform:uppercase}
 .ev .ln{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13.5px;grid-column:1/3}
 .ev input[type=number]{width:3.6em;padding:6px}
@@ -85,33 +99,33 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
 <div class="face"><div class="grid" id="grid"></div></div>
 <div class="warn" id="otaWarn" style="display:none">Gli aggiornamenti via WiFi sono spenti: scegli una password in <b>Prove e strumenti</b>.</div>
 
-<section class="card"><h2>Atmosfera</h2>
+<details class="card" data-c="Atmosfera"><summary><h2>Atmosfera</h2></summary>
  <div class="chips" id="scene"></div>
  <div class="rng" style="margin-top:10px"><div class="top"><span>Intensit&agrave; dello sfondo</span><b id="v_sl"></b></div>
  <input type="range" min="5" max="100" data-k="sl"></div>
-</section>
+</details>
 
-<section class="card"><h2>Colore delle parole</h2>
+<details class="card" data-c="Colore delle parole"><summary><h2>Colore delle parole</h2></summary>
  <div class="chips" id="cm"></div>
  <div id="palBox" class="pals"></div>
  <div class="row" id="ctRow" style="margin-top:8px"><label>Colore dell'ora</label><input type="color" data-k="ct"></div>
-</section>
+</details>
 
-<section class="card"><h2>Frontale e parole extra</h2>
+<details class="card" data-c="Frontale e parole extra"><summary><h2>Frontale e parole extra</h2></summary>
  <div class="row"><label>Frontale stampato<small>lingua e disposizione delle lettere</small></label><select data-k="ly" id="ly"></select></div>
  <div class="ex all"><span>Parole extra (come nel file del frontale)</span>
   <input type="text" id="xw" placeholder="es. AUGURI BUON NATALE ANNO TI AMO"></div>
  <div class="hint">Scrivi le stesse parole usate per stampare il frontale: si dispongono da sole nelle zone libere, "/" passa alla zona successiva. Sotto puoi correggere zona per zona; spazio = lettera di riempimento.</div>
- <div id="exBox"></div>
-</section>
+ <details class="sub"><summary>Zona per zona</summary><div id="exBox"></div></details>
+</details>
 
-<section class="card"><h2>Giorni speciali</h2>
+<details class="card" data-c="Giorni speciali"><summary><h2>Giorni speciali</h2></summary>
  <div id="evBox"></div>
  <button class="btn" onclick="addEv()" style="margin-top:8px">+ Aggiungi</button>
  <div class="hint">Le parole devono esistere nelle zone extra. In quei giorni si accendono insieme all'ora; la melodia suona alle 10 e alle 20.</div>
-</section>
+</details>
 
-<section class="card"><h2>Luminosit&agrave;</h2>
+<details class="card" data-c="Luminosit&agrave;"><summary><h2>Luminosit&agrave;</h2></summary>
  <div class="row"><label>Automatica<small>segue la luce della stanza</small></label><label class="sw"><input type="checkbox" data-k="ab"><span></span></label></div>
  <div id="autoBox">
   <div class="rng"><div class="top"><span>Minima (stanza buia)</span><b id="v_bmin"></b></div><input type="range" min="1" max="255" data-k="bmin"></div>
@@ -122,28 +136,28 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
   <div class="hint">Taratura: a luce spenta premi &laquo;buio&raquo;, a luce accesa &laquo;luce&raquo;. Buio <span id="ldv"></span> &middot; luce <span id="lbv"></span> mV</div>
  </div>
  <div id="manBox"><div class="rng"><div class="top"><span>Fissa</span><b id="v_bman"></b></div><input type="range" min="1" max="255" data-k="bman"></div></div>
-</section>
+</details>
 
-<section class="card"><h2>Notte</h2>
+<details class="card" data-c="Notte"><summary><h2>Notte</h2></summary>
  <div class="row"><label>Modalit&agrave; notte<small>solo l'ora, senza atmosfera n&eacute; melodie</small></label><label class="sw"><input type="checkbox" data-k="no"><span></span></label></div>
  <div id="nightBox">
   <div class="row"><label>Dalle</label><select data-k="nf"></select><label style="text-align:right">alle</label><select data-k="nt"></select></div>
   <div class="rng"><div class="top"><span>Luminosit&agrave; di notte</span><b id="v_nl"></b></div><input type="range" min="0" max="80" data-k="nl"></div>
   <div class="hint">0 = orologio spento durante la notte.</div>
  </div>
-</section>
+</details>
 
-<section class="card"><h2>Altro</h2>
+<details class="card" data-c="Altro"><summary><h2>Altro</h2></summary>
  <div class="row"><label>Melodie nei giorni speciali<small>alle 10 e alle 20</small></label><label class="sw"><input type="checkbox" data-k="snd"><span></span></label></div>
- <div class="row"><label>Festa allo scoccare dell'ora</label><label class="sw"><input type="checkbox" data-k="ha"><span></span></label></div>
+ <div class="row"><label>Festa allo scoccare dell'ora</label><select data-k="ha" id="ha"></select><button class="btn small" onclick="act('test?m=hour&k='+$('#ha').value)">&#9654;</button></div>
  <div class="row"><label>Dissolvenza tra i minuti</label><label class="sw"><input type="checkbox" data-k="fd"><span></span></label></div>
  <div class="row"><label>Giochi<small>il telefono come joystick</small></label><label class="sw"><input type="checkbox" data-k="gm"><span></span></label></div>
-</section>
+</details>
 
 <a href="/gioco" id="gameCard" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--tx)">
  <span style="font-size:30px">&#127918;</span><span style="flex:1"><b>Giochi</b><br><small style="color:var(--mut)">Serpente, Blocchi, Mattoni: il telefono fa da joystick</small></span><span style="color:var(--acc);font-size:22px">&rsaquo;</span></a>
 
-<section class="card"><details><summary><h2 style="display:inline">Prove e strumenti &#9662;</h2></summary>
+<details class="card" data-c="Prove e strumenti"><summary><h2>Prove e strumenti</h2></summary>
  <div class="chips">
   <button class="btn" onclick="act('test?m=words')">Tutte le parole</button>
   <button class="btn" onclick="act('test?m=grid')">Cablaggio righe</button>
@@ -152,7 +166,7 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
   <button class="btn" onclick="act('test?m=stop')">Torna all'ora</button></div>
  <div class="row" style="margin-top:12px"><label>Password aggiornamenti WiFi<small id="otaSt"></small></label>
   <input type="password" id="op" placeholder="nuova password" style="width:10em"><button class="btn small" onclick="setOta()">Salva</button></div>
-</details></section>
+</details>
 
 <footer><span id="info"></span><br>Tocco breve: cambia atmosfera &middot; 2 s: spegni/accendi &middot; 5 s: reset WiFi</footer>
 </main><div id="toast">Salvato</div>
@@ -171,19 +185,32 @@ function exUI(s){const c=s.cfg,L=s.layouts.find(l=>l.id==c.ly);const b=$("#exBox
   d.innerHTML=LANG=="en"?`<span>Row ${sg[0]+1}, from column ${sg[1]+1} &middot; ${sg[2]} letters</span>`:`<span>Riga ${sg[0]+1}, da colonna ${sg[1]+1} &middot; ${sg[2]} lettere</span>`;
   const inp=document.createElement("input");inp.type="text";inp.maxLength=sg[2];inp.value=c.ex[i];inp.placeholder="·".repeat(sg[2]);
   inp.onchange=()=>set("x"+i,inp.value.toUpperCase());d.appendChild(inp);b.appendChild(d)})}
-function evRow(e,i){const d=document.createElement("div");d.className="ev";
- d.innerHTML=`<input type="text" class="w" value="${e.w}" placeholder="es. AUGURI MARCO">
+function evRow(e,i,open){const d=document.createElement("details");d.className="ev";d.open=!!open;
+ const when=`${e.d}/${e.m}`+(e.n>1?` · ${e.n} ${T("giorni")}`:"")+(e.mel?" · ♫":"")+(e.miss?" · ⚠":"");
+ d.innerHTML=`<summary><i class="dot" style="background:${e.c};color:${e.c}"></i><b>${e.w||T("Nuovo giorno speciale")}</b><span>${when}</span></summary>
+ <div class="evb"><input type="text" class="w" value="${e.w}" placeholder="es. AUGURI MARCO">
  <span><button class="btn small" title="Prova">&#9654;</button> <button class="btn small" title="Elimina">&#10005;</button></span>
  <div class="ln">dal <input type="number" min="1" max="31" value="${e.d}">/<input type="number" min="1" max="12" value="${e.m}">
  per <input type="number" min="1" max="31" value="${e.n}"> giorni &middot; <input type="color" value="${e.c}" style="width:34px;height:28px">
  <select>${MEL.map((m,k)=>`<option value="${k}"${k==e.mel?" selected":""}>&#9835; ${T(m)}</option>`).join("")}</select></div>
- <div class="st ${e.miss?"ko":"ok"}">${i<0?"":e.miss?(LANG=="en"?`&#9888; ${e.miss} word${e.miss>1?"s are":" is"} not in the extra areas`:`&#9888; ${e.miss} parol${e.miss>1?"e non sono":"a non &egrave;"} nelle zone extra`):"&#10003; parole trovate"}</div>`;
+ <div class="st ${e.miss?"ko":"ok"}">${i<0?"":e.miss?(LANG=="en"?`&#9888; ${e.miss} word${e.miss>1?"s are":" is"} not in the extra areas`:`&#9888; ${e.miss} parol${e.miss>1?"e non sono":"a non &egrave;"} nelle zone extra`):"&#10003; parole trovate"}</div></div>`;
  trDom(d);
  d.querySelectorAll("input,select").forEach(x=>x.onchange=saveEv);
  const[bp,bx]=d.querySelectorAll("button");bp.onclick=()=>act("preview?e="+i);bx.onclick=()=>{d.remove();saveEv()};
  return d}
-function evUI(ev){const b=$("#evBox");b.innerHTML="";ev.forEach((e,i)=>b.appendChild(evRow(e,i)))}
-function addEv(){$("#evBox").appendChild(evRow({w:"",d:1,m:1,n:1,c:"#ff2040",mel:0,miss:0},-1))}
+// chiave di una riga (parole|giorno|mese) per ricordare quali sono aperte dopo il salvataggio
+function evKeyOf(d){const q=d.querySelectorAll("input");return q[0].value.toUpperCase().trim()+"|"+q[1].value+"|"+q[2].value}
+function evUI(ev){const b=$("#evBox"),open=new Set([...b.children].filter(d=>d.open).map(evKeyOf));b.innerHTML="";
+ ev.map((e,i)=>[e,i]).sort((a,c)=>a[0].m-c[0].m||a[0].d-c[0].d)
+  .forEach(([e,i])=>b.appendChild(evRow(e,i,open.has(e.w+"|"+e.d+"|"+e.m))))}
+function addEv(){const d=evRow({w:"",d:1,m:1,n:1,c:"#ff2040",mel:0,miss:0},-1,true);$("#evBox").appendChild(d);d.querySelector(".w").focus()}
+// sezioni apribili: si ricorda quali hai lasciato aperte (Atmosfera e Colore aperte la prima volta)
+const HA=["Nessuna","Arcobaleno","Fuochi d'artificio","Onde","Spirale","Coriandoli","Tenda colorata","Cuore","A sorpresa"];
+(function(){let st=null;try{st=JSON.parse(localStorage.getItem("open"))}catch(e){}
+ document.querySelectorAll("details.card").forEach(d=>{const k=d.dataset.c;
+  d.open=st?st.includes(k):["Atmosfera","Colore delle parole"].includes(k);
+  d.addEventListener("toggle",()=>{const o=[...document.querySelectorAll("details.card")].filter(x=>x.open).map(x=>x.dataset.c);
+   try{localStorage.setItem("open",JSON.stringify(o))}catch(e){}})})})();
 function saveEv(){const out=[...$("#evBox").children].map(d=>{const q=d.querySelectorAll("input,select");
  const w=q[0].value.toUpperCase().replace(/[|"\\\n]/g,"").trim();if(!w)return null;
  return [w,q[1].value,q[2].value,q[3].value,q[4].value.slice(1),q[5].value].join("|")}).filter(Boolean);
@@ -225,6 +252,7 @@ function apply(s){S=s;const c=s.cfg;useLang(s.lang);
   b.innerHTML='<div class="sw5">'+p.c.map(c=>`<i style="background:${c}"></i>`).join("")+"</div><span>"+T(p.n)+"</span>";b.onclick=()=>set("pl",i);pb.appendChild(b)});
  [...pb.children].forEach((b,i)=>b.classList.toggle("on",i==c.pl));pb.style.display=c.cm==1?"":"none";
  $("#ctRow").style.display=(c.cm==0||c.cm==3)?"":"none";
+ const ha=$("#ha");if(!ha.options.length){HA.forEach((n,i)=>ha.add(new Option(T(n),i)));ha.value=c.ha}
  const ly=$("#ly");if(ly.options.length!=s.layouts.length){ly.innerHTML="";s.layouts.forEach(l=>ly.add(new Option(T(l.n),l.id)))}
  if(document.activeElement!==ly)ly.value=c.ly;
  const cs=JSON.stringify(s.cells);if(cs!=lyKey){lyKey=cs;letters(s.cells)}
@@ -344,7 +372,8 @@ const EN={
 "Notte":"Night","Modalità notte":"Night mode","solo l'ora, senza atmosfera né melodie":"time only, no ambience or melodies",
 "Dalle":"From","alle":"to","Luminosità di notte":"Night brightness","0 = orologio spento durante la notte.":"0 = clock off during the night.",
 "Altro":"More","Melodie nei giorni speciali":"Melodies on special days","alle 10 e alle 20":"at 10:00 and 20:00",
-"Festa allo scoccare dell'ora":"Party on the hour","Dissolvenza tra i minuti":"Fade between minutes",
+"Festa allo scoccare dell'ora":"Party on the hour","Fuochi d'artificio":"Fireworks","Onde":"Waves","Spirale":"Spiral","Coriandoli":"Confetti","Tenda colorata":"Colour curtain","Cuore":"Heart","A sorpresa":"Surprise",
+"Zona per zona":"Area by area","Nuovo giorno speciale":"New special day","giorni":"days","Dissolvenza tra i minuti":"Fade between minutes",
 "Giochi":"Games","il telefono come joystick":"your phone as a joystick","Serpente, Blocchi, Mattoni: il telefono fa da joystick":"Snake, Blocks, Bricks: your phone is the joystick",
 "Tutte le parole":"All words","Cablaggio righe":"Row wiring","Torna all'ora":"Back to the time",
 "Password aggiornamenti WiFi":"WiFi update password","Salva":"Save","impostata":"set","non impostata: aggiornamenti spenti":"not set: updates are off",

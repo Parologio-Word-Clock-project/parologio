@@ -17,6 +17,7 @@ pagina di controllo dal telefono, atmosfere animate e minigiochi.
 - **Atmosfere**: caminetto, neve, pioggia digitale, cielo stellato, aurora
 - **Minigiochi** (serpente, blocchi, mattoni) con il telefono come joystick
 - Sensore **touch** per cambiare atmosfera o spegnere
+- **Festa allo scoccare dell'ora**: arcobaleno, fuochi d'artificio, onde, spirale, coriandoli, tenda colorata, cuore o a sorpresa
 - **Modalità demo** (1 o 5 minuti al secondo) per foto e video
 
 ## Struttura
