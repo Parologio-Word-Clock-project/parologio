@@ -6,6 +6,7 @@ Griglia **italiana** e **inglese**, parole extra personalizzabili (nomi, auguri,
 pagina di controllo dal telefono, atmosfere animate e minigiochi.
 
 - Codice, firmware e guida: [github.com/Parologio-Word-Clock-project/parologio](https://github.com/Parologio-Word-Clock-project/parologio)
+- File di stampa e profili Bambu Studio: [Parologio su MakerWorld](https://makerworld.com/it/models/3780685-parologio-parametric-12x12-word-clock-esp32)
 
 ![Griglie italiana e inglese](docs/griglie_it_en.png)
 
