@@ -24,13 +24,19 @@
 ### Alimentazione e minuteria
 | Pezzo | Note |
 |---|---|
-| Modulo USB-C femmina **con resistenze 5,1 kΩ sui CC** | quello rosso a 6 pin |
-| Caricatore USB-C ≥ 15 W + cavo C-C | anche uno da telefono |
+| Modulo presa USB-C femmina **con resistenze 5,1 kΩ sui CC** | vedi la nota sotto |
+| Caricatore ≥ 15 W (5 V 3 A) + cavo | USB-C con cavo C-C, oppure USB-A con cavo A-C |
 | Guaina termorestringente | assortita |
 | Viti M3 × 12 | 4 (frontale ↔ retro) |
 | Viti M3 × 12 | 4 (scatola elettronica larga, testa incassata) |
 | Viti M2 × 6 + dado M2 | 2 (presa USB-C sul coperchio, interasse 15.7) |
 | *(opzionale)* modulo RTC DS3231 | tiene l'ora senza WiFi |
+
+> **Attenzione alla presa USB-C.** Molti moduli USB-C economici **non hanno le due resistenze da 5,1 kΩ**
+> sui pin CC. Senza di loro un caricatore USB-C con cavo **C-C non dà corrente** e l'orologio resta spento;
+> con un caricatore **USB-A e cavo A-C** invece funziona sempre.
+> Verifica: collega il modulo con un cavo C-C e misura tra V e G: 5 V = ok, 0 V = mancano le resistenze
+> (usa un caricatore USB-A, oppure, se il modulo ha i pin CC1 e CC2, aggiungi una resistenza da 5,1 kΩ tra ciascuno e GND).
 
 ---
 
@@ -67,7 +73,7 @@ Per la versione da muro: nel file `.scad` metti `montaggio = "muro";` e riesport
 ## 3. Schema dei collegamenti
 
 ```
-            USB-C (modulo rosso)
+            USB-C (modulo presa)
            VBUS ─────┬──────────────┬───────────────┬──────────────┬───────────────┐
                      │              │               │              │               │
                   [100µF]x2      ESP32 5V      1N4007 ▷|        STRISCIA 5V      buzzer (+)
