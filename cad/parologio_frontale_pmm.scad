@@ -3,8 +3,9 @@
 //  Orologio a parole 12x12 per striscia LED WS2812 60 LED/m (passo 16,67 mm)
 //  Licenza CC BY-NC-SA 4.0
 //
-//  Il frontale si stampa A FACCIA IN GIU' in due filamenti:
-//  cornice (scuro) + lettere con diffusore (bianco o traslucido).
+//  Il frontale si stampa A FACCIA IN GIU' in tre filamenti:
+//  cornice (scuro) + lettere (traslucido) + diffusore (bianco).
+//  Con due soli filamenti: lettere e diffusore entrambi bianchi.
 //  Le parole extra vanno scritte UGUALI anche nella pagina dell'orologio
 //  (Frontale e parole extra -> Parole extra): il firmware le dispone allo stesso modo.
 // =====================================================================
@@ -26,12 +27,14 @@ font_lettere = "Liberation Sans:style=Bold"; // font
 altezza_lettere = 9; // [6:0.5:11]
 // Colore della cornice
 colore_frontale = "#1A1A1A"; // color
-// Colore di lettere e diffusore
-colore_lettere = "#F2F2F2"; // color
+// Colore delle lettere (consigliato PLA traslucido o naturale)
+colore_lettere = "#DCE3E6"; // color
+// Colore del diffusore, il velo dietro le lettere (consigliato PLA bianco)
+colore_diffusore = "#FFFFFF"; // color
 
 /* [Esportazione] */
 // Parti da generare
-parte = "frontale completo"; // [frontale completo, solo lettere, solo cornice]
+parte = "frontale completo"; // [frontale completo, solo cornice, solo lettere, solo diffusore]
 
 /* [Hidden] */
 $fn = 32;
@@ -158,7 +161,10 @@ module cornice() {
 
 module lettere() {
   linear_extrude(t_front) intersection() { letters_2d(); square(G, center = true); }
-  // diffusore: un velo in ogni cella, appoggiato sopra le lettere
+}
+
+module diffusore() {
+  // un velo in ogni cella, appoggiato sopra le lettere
   s = P - wall_t - 0.1;
   translate([0, 0, t_front]) linear_extrude(t_diff)
     for (r = [0 : N - 1], c = [0 : N - 1]) translate([cx(c) - s / 2, cy(r) - s / 2]) square([s, s]);
@@ -166,6 +172,7 @@ module lettere() {
 
 // Modellato visto dal davanti: lo specchio lo rende leggibile stampato a faccia in giu'
 mirror([1, 0, 0]) {
-  if (parte != "solo lettere") color(colore_frontale) cornice();
-  if (parte != "solo cornice") color(colore_lettere) lettere();
+  if (parte == "frontale completo" || parte == "solo cornice")   color(colore_frontale) cornice();
+  if (parte == "frontale completo" || parte == "solo lettere")   color(colore_lettere) lettere();
+  if (parte == "frontale completo" || parte == "solo diffusore") color(colore_diffusore) diffusore();
 }

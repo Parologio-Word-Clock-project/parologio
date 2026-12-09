@@ -43,7 +43,7 @@
 ## 2. Stampa (Bambu Lab A2L + AMS)
 
 Gli STL si esportano da `cad/parologio.scad` (menu `part`): telaio, lettere, diffusore, retro, scatola.
-In `makerworld/` trovi già pronti il frontale a **2 colori** (lettere e diffusore in un'unica parte bianca), il retro e la scatola.
+In `makerworld/` trovi già pronti il frontale a **3 colori** (cornice nera, lettere traslucide, diffusore bianco), il retro e la scatola.
 Misure da controllare **prima** di stampare il frontale:
 - **12 LED della tua striscia devono misurare 200 mm** (passo 16,67 mm);
 - **larghezza della striscia ≈ 10 mm** (se è diversa cambia `strip_w` nel file `.scad`).
