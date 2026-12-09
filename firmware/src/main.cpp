@@ -480,6 +480,7 @@ void handleGameState() {
   String j;
   j.reserve(1000);
   j += "{\"run\":" + String(mode == MODE_GAME && game::running ? 1 : 0) + ",\"g\":" + String(g);
+  j += ",\"lang\":\"" + String(LAYOUTS[cfg.layout].lang == LANG_EN ? "en" : "it") + "\"";
   j += ",\"score\":" + String(game::score) + ",\"best\":" + String(best[g]) + ",\"lives\":" + String(game::lives);
   j += ",\"over\":" + String(game::over ? 1 : 0) + ",\"px\":\"";
   char hx[7];
@@ -507,6 +508,7 @@ void handleState() {
   j.reserve(5000);
   j += "{\"time\":\"" + String(ts) + "\",\"ldr\":" + String((int)ldrFiltered) + ",\"bright\":" + String(FastLED.getBrightness());
   j += ",\"rtc\":" + String(rtc::present ? 1 : 0) + ",\"ip\":\"" + WiFi.localIP().toString() + "\"";
+  j += ",\"lang\":\"" + String(LAYOUTS[cfg.layout].lang == LANG_EN ? "en" : "it") + "\"";
   j += ",\"cfg\":{\"sc\":" + String(cfg.scene) + ",\"sl\":" + String(cfg.sceneLevel) + ",\"cm\":" + String(cfg.colorMode) + ",\"pl\":" + String(cfg.palette);
   j += ",\"ct\":\"" + hexColor(cfg.colTime) + "\",\"cs\":\"" + hexColor(cfg.colSpecial) + "\"";
   j += ",\"ab\":" + String(cfg.autoBright) + ",\"bmin\":" + String(cfg.bMin) + ",\"bmax\":" + String(cfg.bMax) + ",\"bman\":" + String(cfg.bManual);
@@ -681,6 +683,7 @@ void setup() {
   server.on("/api/preview", HTTP_GET, handlePreview);
   server.on("/api/test", HTTP_GET, handleTest);
   server.on("/gioco", HTTP_GET, handleGamePage);
+  server.on("/i18n.js", HTTP_GET, []() { server.send_P(200, "application/javascript; charset=utf-8", I18N_JS); });
   server.on("/api/game", HTTP_GET, handleGame);
   server.on("/api/gstate", HTTP_GET, handleGameState);
   game::beep = gameBeep;

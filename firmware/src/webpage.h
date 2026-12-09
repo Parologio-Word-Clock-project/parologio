@@ -148,6 +148,7 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
 
 <footer><span id="info"></span><br>Tocco breve: cambia atmosfera &middot; 2 s: spegni/accendi &middot; 5 s: reset WiFi</footer>
 </main><div id="toast">Salvato</div>
+<script src="/i18n.js"></script>
 <script>
 const SC=[["Nessuna","&#9898;"],["Caminetto","&#128293;"],["Neve","&#10052;&#65039;"],["Pioggia digitale","&#128187;"],["Cielo stellato","&#10024;"],["Aurora","&#127756;"]];
 const CM=["Fisso","Per parola","Arcobaleno","Fiamma"];
@@ -159,7 +160,7 @@ function letters(cs){cs.forEach((c,i)=>{const e=cells[i];let t=c;e.className="";
  e.textContent=t.trim()?t.toUpperCase():"·"})}
 function exUI(s){const c=s.cfg,L=s.layouts.find(l=>l.id==c.ly);const b=$("#exBox");b.innerHTML="";
  L.seg.forEach((sg,i)=>{if(!sg[2])return;const d=document.createElement("div");d.className="ex";
-  d.innerHTML=`<span>Riga ${sg[0]+1}, da colonna ${sg[1]+1} &middot; ${sg[2]} lettere</span>`;
+  d.innerHTML=LANG=="en"?`<span>Row ${sg[0]+1}, from column ${sg[1]+1} &middot; ${sg[2]} letters</span>`:`<span>Riga ${sg[0]+1}, da colonna ${sg[1]+1} &middot; ${sg[2]} lettere</span>`;
   const inp=document.createElement("input");inp.type="text";inp.maxLength=sg[2];inp.value=c.ex[i];inp.placeholder="·".repeat(sg[2]);
   inp.onchange=()=>set("x"+i,inp.value.toUpperCase());d.appendChild(inp);b.appendChild(d)})}
 function evRow(e,i){const d=document.createElement("div");d.className="ev";
@@ -167,8 +168,9 @@ function evRow(e,i){const d=document.createElement("div");d.className="ev";
  <span><button class="btn small" title="Prova">&#9654;</button> <button class="btn small" title="Elimina">&#10005;</button></span>
  <div class="ln">dal <input type="number" min="1" max="31" value="${e.d}">/<input type="number" min="1" max="12" value="${e.m}">
  per <input type="number" min="1" max="31" value="${e.n}"> giorni &middot; <input type="color" value="${e.c}" style="width:34px;height:28px">
- <select>${MEL.map((m,k)=>`<option value="${k}"${k==e.mel?" selected":""}>&#9835; ${m}</option>`).join("")}</select></div>
- <div class="st ${e.miss?"ko":"ok"}">${i<0?"":e.miss?`&#9888; ${e.miss} parol${e.miss>1?"e non sono":"a non &egrave;"} nelle zone extra`:"&#10003; parole trovate"}</div>`;
+ <select>${MEL.map((m,k)=>`<option value="${k}"${k==e.mel?" selected":""}>&#9835; ${T(m)}</option>`).join("")}</select></div>
+ <div class="st ${e.miss?"ko":"ok"}">${i<0?"":e.miss?(LANG=="en"?`&#9888; ${e.miss} word${e.miss>1?"s are":" is"} not in the extra areas`:`&#9888; ${e.miss} parol${e.miss>1?"e non sono":"a non &egrave;"} nelle zone extra`):"&#10003; parole trovate"}</div>`;
+ trDom(d);
  d.querySelectorAll("input,select").forEach(x=>x.onchange=saveEv);
  const[bp,bx]=d.querySelectorAll("button");bp.onclick=()=>act("preview?e="+i);bx.onclick=()=>{d.remove();saveEv()};
  return d}
@@ -180,10 +182,10 @@ function saveEv(){const out=[...$("#evBox").children].map(d=>{const q=d.querySel
  evKey="";set("ev",out.join("\n"))}
 function setOta(){const v=$("#op").value;if(v.length<4){toast("Almeno 4 caratteri");return}set("op",v);$("#op").value=""}
 function chips(el,list,k){el.innerHTML="";list.forEach((x,i)=>{const b=document.createElement("button");b.className="chip";
- b.innerHTML=Array.isArray(x)?x[1]+" "+x[0]:x;b.onclick=()=>set(k,i);el.appendChild(b)})}
+ b.innerHTML=Array.isArray(x)?x[1]+" <span>"+x[0]+"</span>":"<span>"+x+"</span>";b.onclick=()=>set(k,i);el.appendChild(b)})}
 chips($("#scene"),SC,"sc");chips($("#cm"),CM,"cm");
 for(const id of["nf","nt"]){const s=$(`[data-k=${id}]`);for(let h=0;h<24;h++)s.add(new Option(String(h).padStart(2,"0")+":00",h))}
-function toast(t){const e=$("#toast");e.textContent=t||"Salvato";e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1300)}
+function toast(t){const e=$("#toast");e.textContent=T(t||"Salvato");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1300)}
 async function set(k,v){busy=1;try{const r=await fetch(`/api/set?${k}=${encodeURIComponent(v)}`);apply(await r.json());toast()}catch(e){toast("Errore")}busy=0}
 async function act(p){await fetch("/api/"+p);toast("Ok");}
 function cal(k){set(k,S.ldr)}
@@ -194,24 +196,24 @@ function boost(h){const n=parseInt(h,16);if(!n)return null;let r=n>>16,gg=n>>8&2
  const k=Math.sqrt(m/255)*f;return`rgb(${Math.min(255,r*k)|0},${Math.min(255,gg*k)|0},${Math.min(255,b*k)|0})`}
 function paint(px){for(let i=0;i<144;i++){const c=boost(px.substr(i*6,6)),e=cells[i];
  if(c){e.style.color=c;e.style.textShadow=`0 0 10px ${c}`}else{e.style.color="";e.style.textShadow=""}}}
-function apply(s){S=s;const c=s.cfg;
- $("#now").textContent=s.time;$("#ldr").textContent=s.ldr;$("#ldv").textContent=c.ld;$("#lbv").textContent=c.lb;
- $("#info").textContent=`Luminosità attuale ${s.bright} · RTC ${s.rtc?"presente":"assente"} · ${s.ip}`;
+function apply(s){S=s;const c=s.cfg;useLang(s.lang);
+ $("#now").textContent=T(s.time);$("#ldr").textContent=s.ldr;$("#ldv").textContent=c.ld;$("#lbv").textContent=c.lb;
+ $("#info").textContent=`${T("Luminosità attuale")} ${s.bright} · RTC ${T(s.rtc?"presente":"assente")} · ${s.ip}`;
  [["#scene","sc"],["#cm","cm"]].forEach(([q,k])=>[...$(q).children].forEach((b,i)=>b.classList.toggle("on",i==c[k])));
  document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k;if(!(k in c)||e===document.activeElement)return;
   if(e.type=="checkbox")e.checked=!!c[k];else e.value=c[k];const o=$("#v_"+k);if(o)o.textContent=e.type=="range"&&k=="sl"?c[k]+"%":c[k]});
  $("#autoBox").classList.toggle("dis",!c.ab);$("#manBox").style.display=c.ab?"none":"";$("#nightBox").classList.toggle("dis",!c.no);
  const pb=$("#palBox");if(!pb.children.length)s.pals.forEach((p,i)=>{const b=document.createElement("button");b.className="pal";
-  b.innerHTML='<div class="sw5">'+p.c.map(c=>`<i style="background:${c}"></i>`).join("")+"</div><span>"+p.n+"</span>";b.onclick=()=>set("pl",i);pb.appendChild(b)});
+  b.innerHTML='<div class="sw5">'+p.c.map(c=>`<i style="background:${c}"></i>`).join("")+"</div><span>"+T(p.n)+"</span>";b.onclick=()=>set("pl",i);pb.appendChild(b)});
  [...pb.children].forEach((b,i)=>b.classList.toggle("on",i==c.pl));pb.style.display=c.cm==1?"":"none";
  $("#ctRow").style.display=(c.cm==0||c.cm==3)?"":"none";
- const ly=$("#ly");if(ly.options.length!=s.layouts.length){ly.innerHTML="";s.layouts.forEach(l=>ly.add(new Option(l.n,l.id)))}
+ const ly=$("#ly");if(ly.options.length!=s.layouts.length){ly.innerHTML="";s.layouts.forEach(l=>ly.add(new Option(T(l.n),l.id)))}
  if(document.activeElement!==ly)ly.value=c.ly;
  const cs=JSON.stringify(s.cells);if(cs!=lyKey){lyKey=cs;letters(s.cells)}
  const ek=c.ly+JSON.stringify(c.ex);if(ek!=exKey&&!$("#exBox").contains(document.activeElement)){exKey=ek;exUI(s)}
  const vk=JSON.stringify(c.ev);if(vk!=evKey&&!$("#evBox").contains(document.activeElement)){evKey=vk;evUI(c.ev)}
  $("#gameCard").style.display=c.gm?"flex":"none";$("#otaWarn").style.display=c.ota?"none":"";
- $("#otaSt").textContent=c.ota?"impostata":"non impostata: aggiornamenti spenti";
+ $("#otaSt").textContent=T(c.ota?"impostata":"non impostata: aggiornamenti spenti");
  paint(s.px)}
 async function poll(){if(!busy&&!document.hidden){try{apply(await (await fetch("/api/state")).json())}catch(e){}}setTimeout(poll,600)}
 poll();
@@ -264,14 +266,14 @@ h1{font-size:19px;margin:0}h1 span{color:var(--acc)}
  <span></span><button data-k="D">&#9660;</button><span></span>
 </div>
 <div class="tip" id="tip"></div>
-</main><script>
+</main><script src="/i18n.js"></script><script>
 const G=[["Serpente","&#128013;","Frecce per girare. Mangia i puntini rossi, non toccare bordi e coda."],
  ["Blocchi","&#129521;","&#9664;&#9654; sposta, &#9650; ruota, &#9660; scende, AZIONE fa cadere subito. Completa le righe."],
  ["Mattoni","&#129521;","&#9664;&#9654; muovi la racchetta (tieni premuto). Rompi tutti i mattoni, 3 vite."]];
 G[2][1]="&#127955;";
 const $=s=>document.querySelector(s);let st={},cells=[];
 for(let i=0;i<144;i++){const e=document.createElement("i");$("#grid").appendChild(e);cells.push(e)}
-G.forEach((g,i)=>{const b=document.createElement("button");b.className="g";b.innerHTML=`<b>${g[1]}</b>${g[0]}`;b.onclick=()=>send("S",i);$("#games").appendChild(b)});
+G.forEach((g,i)=>{const b=document.createElement("button");b.className="g";b.innerHTML=`<b>${g[1]}</b><span>${g[0]}</span>`;b.onclick=()=>send("S",i);$("#games").appendChild(b)});
 function send(k,g){fetch(`/api/game?k=${k}`+(g!==undefined?`&g=${g}`:""),{keepalive:true}).catch(()=>{})}
 const REP={L:110,R:110,D:90};
 document.querySelectorAll(".pad button").forEach(b=>{const k=b.dataset.k;let t;
@@ -287,11 +289,62 @@ const KEYS={ArrowLeft:"L",ArrowRight:"R",ArrowUp:"U",ArrowDown:"D"," ":"A",Enter
 addEventListener("keydown",e=>{const k=KEYS[e.key];if(k){e.preventDefault();send(k)}});
 function paint(px){for(let i=0;i<144;i++){const h=px.substr(i*6,6),e=cells[i];
  if(h=="000000"){e.style.background="";e.style.boxShadow=""}else{e.style.background="#"+h;e.style.boxShadow=`0 0 8px #${h}`}}}
-async function poll(){try{const s=await (await fetch("/api/gstate")).json();st=s;
+async function poll(){try{const s=await (await fetch("/api/gstate")).json();st=s;useLang(s.lang);
  [...$("#games").children].forEach((b,i)=>b.classList.toggle("on",s.run&&i==s.g));
  $("#sc").textContent=s.score;$("#hi").textContent=s.best;
- $("#msg").textContent=!s.run?"Scegli un gioco":s.over?"Fine! AZIONE per rigiocare":(s.lives?"❤️".repeat(s.lives):"");
- $("#tip").innerHTML=s.run?G[s.g][2]:"Puoi anche scorrere col dito sullo schermo o usare le frecce della tastiera.";
+ $("#msg").textContent=!s.run?T("Scegli un gioco"):s.over?T("Fine! AZIONE per rigiocare"):(s.lives?"❤️".repeat(s.lives):"");
+ $("#tip").innerHTML=s.run?G[s.g][2]:"Puoi anche scorrere col dito sullo schermo o usare le frecce della tastiera.";trDom($("#tip"));
  paint(s.px)}catch(e){}setTimeout(poll,150)}
 poll();
 </script></body></html>)HTML";
+
+// Traduzioni delle pagine: la lingua segue il frontale scelto (italiano / inglese)
+static const char I18N_JS[] PROGMEM = R"JS(
+const EN={
+"Gli aggiornamenti via WiFi sono spenti: scegli una password in":"WiFi updates are off: choose a password in",
+"Prove e strumenti":"Tests and tools","Prove e strumenti ▾":"Tests and tools ▾",
+"Atmosfera":"Ambience","Nessuna":"None","Caminetto":"Fireplace","Neve":"Snow","Pioggia digitale":"Digital rain","Cielo stellato":"Starry sky","Aurora":"Aurora",
+"Intensità dello sfondo":"Background intensity",
+"Colore delle parole":"Word colour","Fisso":"Solid","Per parola":"Per word","Arcobaleno":"Rainbow","Fiamma":"Flame",
+"Tramonto":"Sunset","Oceano":"Ocean","Bosco":"Forest","Agrumi":"Citrus","Fragola":"Strawberry","Lavanda":"Lavender","Natale":"Christmas","Pastello":"Pastel","Neon":"Neon","Caldi":"Warm",
+"Colore dell'ora":"Time colour",
+"Frontale e parole extra":"Front panel and extra words","Frontale stampato":"Printed front","lingua e disposizione delle lettere":"language and letter layout",
+"Italiano (prima versione: È L' in alto a destra)":"Italiano (first version: È L' top right)",
+"Scrivi le lettere delle zone extra come sono sul tuo frontale; spazio = lettera di riempimento.":"Type the letters of the extra areas exactly as printed on your front; space = filler letter.",
+"Giorni speciali":"Special days","dal":"from","per":"for","giorni ·":"days ·","nessuna":"none","Tanti auguri":"Happy birthday",
+"+ Aggiungi":"+ Add",
+"Le parole devono esistere nelle zone extra. In quei giorni si accendono insieme all'ora; la melodia suona alle 10 e alle 20.":"The words must exist in the extra areas. On those days they light up together with the time; the melody plays at 10:00 and 20:00.",
+"Luminosità":"Brightness","Automatica":"Automatic","segue la luce della stanza":"follows the room light",
+"Minima (stanza buia)":"Minimum (dark room)","Massima (stanza luminosa)":"Maximum (bright room)","Sensore ora:":"Sensor now:",
+"🌙 questo è buio":"🌙 this is dark","☀️ questo è luce":"☀️ this is bright",
+"Taratura: a luce spenta premi «buio», a luce accesa «luce». Buio":"Calibration: press «dark» with the lights off and «bright» with the lights on. Dark",
+"· luce":"· bright","Fissa":"Fixed",
+"Notte":"Night","Modalità notte":"Night mode","solo l'ora, senza atmosfera né melodie":"time only, no ambience or melodies",
+"Dalle":"From","alle":"to","Luminosità di notte":"Night brightness","0 = orologio spento durante la notte.":"0 = clock off during the night.",
+"Altro":"More","Melodie nei giorni speciali":"Melodies on special days","alle 10 e alle 20":"at 10:00 and 20:00",
+"Festa allo scoccare dell'ora":"Party on the hour","Dissolvenza tra i minuti":"Fade between minutes",
+"Giochi":"Games","il telefono come joystick":"your phone as a joystick","Serpente, Blocchi, Mattoni: il telefono fa da joystick":"Snake, Blocks, Bricks: your phone is the joystick",
+"Tutte le parole":"All words","Cablaggio righe":"Row wiring","Torna all'ora":"Back to the time",
+"Password aggiornamenti WiFi":"WiFi update password","Salva":"Save","impostata":"set","non impostata: aggiornamenti spenti":"not set: updates are off",
+"Tocco breve: cambia atmosfera · 2 s: spegni/accendi · 5 s: reset WiFi":"Short tap: next ambience · 2 s: off/on · 5 s: WiFi reset",
+"Salvato":"Saved","Errore":"Error","Almeno 4 caratteri":"At least 4 characters","nuova password":"new password",
+"es. AUGURI MARCO":"e.g. HAPPY BIRTHDAY TOM","Prova":"Try","Elimina":"Delete","✓ parole trovate":"✓ words found",
+"ora non sincronizzata":"time not synced","Luminosità attuale":"Current brightness","presente":"present","assente":"absent",
+"← orologio":"← clock","Serpente":"Snake","Blocchi":"Blocks","Mattoni":"Bricks","Punti":"Score","Record":"Best","AZIONE":"ACTION",
+"Scegli un gioco":"Choose a game","Fine! AZIONE per rigiocare":"Game over! ACTION to play again",
+"Frecce per girare. Mangia i puntini rossi, non toccare bordi e coda.":"Arrows to turn. Eat the red dots, don't hit the edges or your tail.",
+"◀▶ sposta, ▲ ruota, ▼ scende, AZIONE fa cadere subito. Completa le righe.":"◀▶ move, ▲ rotate, ▼ down, ACTION drops at once. Complete the rows.",
+"◀▶ muovi la racchetta (tieni premuto). Rompi tutti i mattoni, 3 vite.":"◀▶ move the paddle (hold). Break all the bricks, 3 lives.",
+"Puoi anche scorrere col dito sullo schermo o usare le frecce della tastiera.":"You can also swipe on the screen or use the keyboard arrows."
+};
+let LANG="it";
+function T(s){return LANG=="en"&&EN[s]!==undefined?EN[s]:s}
+function trDom(root){if(LANG!="en")return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const k=n.nodeValue.trim();if(k&&EN[k]!==undefined)n.nodeValue=n.nodeValue.replace(k,EN[k])}
+ root.querySelectorAll("[placeholder],[title]").forEach(e=>{if(EN[e.placeholder])e.placeholder=EN[e.placeholder];if(EN[e.title])e.title=EN[e.title]})}
+// prima risposta: imposta la lingua; se poi cambia, ricarica la pagina
+function useLang(l){if(!l)return;if(l==LANG){useLang.done=1;return}
+ if(useLang.done){location.reload();return}
+ LANG=l;useLang.done=1;document.documentElement.lang=l;trDom(document.body)}
+)JS";
