@@ -29,7 +29,7 @@
 | Guaina termorestringente | assortita |
 | Viti M3 × 12 | 4 (frontale ↔ retro) |
 | Viti M3 × 12 | 4 (scatola elettronica larga, testa incassata) |
-| Viti M2 × 6 + dado M2 | 2 (presa USB-C sul coperchio, interasse 15.7) |
+| Viti M2 × 6 + dado M2 | 2 (presa USB-C sulla scatola: fori a 15,7 mm di interasse, vedi nota) |
 | *(opzionale)* modulo RTC DS3231 | tiene l'ora senza WiFi |
 
 > **Attenzione alla presa USB-C.** Molti moduli USB-C economici **non hanno le due resistenze da 5,1 kΩ**
@@ -148,8 +148,11 @@ Salda due fili e passali nella stessa asola.
 ### Elettronica nella scatola
 1. ESP32 nella culla sul retro (porta USB-C verso l'alto), fissala con una goccia di colla a caldo.
 2. LED sacrificale incollato accanto, diodo e resistenza in linea con la guaina.
-3. Modulo USB-C incollato con colla a caldo/epossidica dietro la feritoia della scatola
-   (la feritoia è parametrica: se serve la aggiusto con le misure reali del modulo).
+3. Modulo USB-C dietro la feritoia della scatola, fissato con **2 viti M2 × 6 + dado**.
+   > **Avvertenza:** feritoia (9,6 × 3,8 mm) e fori (Ø 2,2 mm, **interasse 15,7 mm**) sono misurati su un
+   > modulo con flangia a due fori. Se il tuo modulo ha fori in posizione diversa o non li ha, incollalo
+   > con colla a caldo o epossidica, oppure cambia `usb_slot` e `usb_holes` in `cad/parologio.scad`
+   > e riesporta la scatola.
 4. Buzzer incollato sotto i forellini della scatola.
 
 ### Prova prima di chiudere
