@@ -15,7 +15,7 @@
 lingua = "IT"; // [IT, EN]
 
 /* [Parole extra · Extra words] */
-// IT: parole personali (nomi, auguri, feste). Riempiono in ordine le righe libere sotto l'ora, fino a 33 lettere. Separale con uno spazio; "/" passa alla zona successiva. Scrivile uguali nella pagina web dell'orologio. · EN: your own words (names, greetings, holidays). They fill the free rows below the time in reading order, up to 33 letters. Separate them with a space; "/" jumps to the next area. Type the same words in the clock's web page.
+// IT: parole personali (nomi, auguri, feste). Riempiono in ordine le righe libere sotto l'ora, fino a 33 lettere. Separale con uno spazio; la barra (/) passa alla zona successiva. Scrivile uguali nella pagina web dell'orologio. · EN: your own words (names, greetings, holidays). They fill the free rows below the time in reading order, up to 33 letters. Separate them with a space; a slash (/) jumps to the next area. Type the same words in the clock's web page.
 parole_extra = "AUGURI BUON NATALE ANNO TI AMO";
 // IT: cosa mettere nelle celle libere: casuale = lettere a caso, ripeti parole = le tue lettere ripetute, punto = un puntino · EN: what goes in the empty cells: casuale = random letters, ripeti parole = your letters repeated, punto = a small dot
 riempitivo = "casuale"; // [casuale, ripeti parole, punto]
