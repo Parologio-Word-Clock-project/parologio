@@ -61,12 +61,13 @@ ldr_x = 18;
 //  Griglie: MAIUSCOLE = parole dell'ora, minuscole = riempimento,
 //  "_" = celle libere per le parole extra (uguali al firmware, layout.h)
 // --------------------------------------------------------------------
-ROWS_IT = ["SONOrLE_____", "ÈL'UNADUETRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
+ROWS_IT = ["SONOrLEbDUEt", "ÈsL'kUNAzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
            "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"];
 ROWS_EN = ["ITlISaTWENTY", "FIVEtQUARTER", "HALFcTENsTOm", "PASTrONEdTWO", "SEVENpTHREEk", "FOURhSIXwTEN",
            "FIVEbEIGHT__", "ELEVENfNINEg", "TWELVEn_____", "O'CLOCKu____", "____________", "____________"];
 // Zone per le parole extra: solo quelle sotto l'ora, cosi' le frasi restano insieme in basso
-// (le celle libere in alto, IT riga 1 e EN riga 7, ricevono lettere di riempimento)
+// (le celle libere in alto, EN riga 7, ricevono lettere di riempimento)
+// Griglia italiana "it3" del firmware: SONO LE DUE in prima riga, È L' UNA TRE staccati in seconda
 SEG_IT = [[8, 9, 3], [9, 6, 6], [10, 0, 12], [11, 0, 12]];
 SEG_EN = [[8, 7, 5], [9, 8, 4], [10, 0, 12], [11, 0, 12]];
 ROWS = lingua == "EN" ? ROWS_EN : ROWS_IT;

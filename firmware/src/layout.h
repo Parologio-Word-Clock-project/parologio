@@ -40,7 +40,15 @@ static const WordPos IT_V1_WORDS[IT_COUNT] = {
   {6, 0, 1}, {6, 2, 4}, {6, 7, 5}, {7, 0, 5}, {7, 5, 6}, {8, 0, 2}, {8, 3, 6}, {9, 0, 5},
 };
 
-// --- Italiano v2: "È L'UNA" tutto sulla seconda riga ---
+// --- Italiano v3: "SONO LE DUE" in prima riga, "È L' UNA TRE" staccati in seconda ---
+static const WordPos IT_V3_WORDS[IT_COUNT] = {
+  {0, 0, 4}, {0, 5, 2}, {1, 0, 1}, {1, 2, 2},
+  {1, 5, 3}, {0, 8, 3}, {1, 9, 3}, {2, 0, 7}, {3, 0, 6}, {4, 9, 3}, {3, 6, 5}, {2, 8, 4},
+  {4, 0, 4}, {4, 4, 5}, {5, 0, 6}, {5, 6, 6},
+  {6, 0, 1}, {6, 2, 4}, {6, 7, 5}, {7, 0, 5}, {7, 5, 6}, {8, 0, 2}, {8, 3, 6}, {9, 0, 5},
+};
+
+// --- Italiano v2 (frontali stampati fino al 10/12/2026): "È L'UNA" tutto attaccato in seconda riga ---
 static const WordPos IT_V2_WORDS[IT_COUNT] = {
   {0, 0, 4}, {0, 5, 2}, {1, 0, 1}, {1, 1, 2},
   {1, 3, 3}, {1, 6, 3}, {1, 9, 3}, {2, 0, 7}, {3, 0, 6}, {4, 9, 3}, {3, 6, 5}, {2, 8, 4},
@@ -66,7 +74,11 @@ struct Layout {
 };
 
 static const Layout LAYOUTS[] = {
-  {"it2", "Italiano", LANG_IT,
+  {"it3", "Italiano", LANG_IT,
+   {"SONOrLEbDUEt", "ÈsL'kUNAzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
+    "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"},
+   IT_V3_WORDS, IT_COUNT, {{0, 0, 0}, {8, 9, 3}, {9, 6, 6}, {10, 0, 12}, {11, 0, 12}}},
+  {"it2", "Italiano (stampato fino al 10/12/2026: ÈL'UNA attaccato)", LANG_IT,
    {"SONOrLE_____", "ÈL'UNADUETRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
     "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"},
    IT_V2_WORDS, IT_COUNT, {{0, 7, 5}, {8, 9, 3}, {9, 6, 6}, {10, 0, 12}, {11, 0, 12}}},

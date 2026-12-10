@@ -357,7 +357,7 @@ const EN={
 "Tramonto":"Sunset","Oceano":"Ocean","Bosco":"Forest","Agrumi":"Citrus","Fragola":"Strawberry","Lavanda":"Lavender","Natale":"Christmas","Pastello":"Pastel","Neon":"Neon","Caldi":"Warm",
 "Colore dell'ora":"Time colour",
 "Frontale e parole extra":"Front panel and extra words","Frontale stampato":"Printed front","lingua e disposizione delle lettere":"language and letter layout",
-"Italiano (prima versione: È L' in alto a destra)":"Italiano (first version: È L' top right)",
+"Italiano (prima versione: È L' in alto a destra)":"Italiano (first version: È L' top right)","Italiano (stampato fino al 10/12/2026: ÈL'UNA attaccato)":"Italiano (printed until 10 Dec 2026: ÈL'UNA joined)",
 "Parole extra (come nel file del frontale)":"Extra words (as in the front panel file)","es. AUGURI BUON NATALE ANNO TI AMO":"e.g. MERRY XMAS HAPPY NEW YEAR",
 "Scrivi le stesse parole usate per stampare il frontale: si dispongono da sole nelle zone libere, \"/\" passa alla zona successiva. Sotto puoi correggere zona per zona; spazio = lettera di riempimento.":"Type the same words you used to print the front: they fill the free areas by themselves, \"/\" jumps to the next area. Below you can fine-tune each area; space = filler letter.",
 "Non entra:":"Does not fit:","Demo: 1 minuto al secondo":"Demo: 1 minute per second","Demo veloce: 5 minuti al secondo":"Fast demo: 5 minutes per second",

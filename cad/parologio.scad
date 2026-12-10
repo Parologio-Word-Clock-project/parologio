@@ -9,7 +9,7 @@
 
 /* [Frontale] */
 // Lingua e disposizione delle lettere (deve coincidere con l'impostazione "Frontale stampato" dell'orologio)
-lingua = "italiano"; // [italiano, english, italiano_v1]
+lingua = "italiano"; // [italiano, english, italiano_dic2026, italiano_v1]
 
 /* [Parole extra (spazio = lettera di riempimento)] */
 // Zona 1 - IT: riga 1 a destra di "SONO LE" (5 lettere) | EN: riga 7 (2 lettere) | IT v1: non presente
@@ -70,7 +70,10 @@ $fn = 40;
 // Griglie: MAIUSCOLE = parole dell'ora, minuscole = riempimento, "_" = zona extra
 // (identiche al firmware, file firmware/src/layout.h)
 LAYOUTS = [
-  ["italiano", ["SONOrLE_____", "ÈL'UNADUETRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
+  ["italiano", ["SONOrLEbDUEt", "ÈsL'kUNAzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
+                "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"],
+   [[0, 0, 0], [8, 9, 3], [9, 6, 6], [10, 0, 12], [11, 0, 12]]],
+  ["italiano_dic2026", ["SONOrLE_____", "ÈL'UNADUETRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
                 "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"],
    [[0, 7, 5], [8, 9, 3], [9, 6, 6], [10, 0, 12], [11, 0, 12]]],
   ["english",  ["ITlISaTWENTY", "FIVEtQUARTER", "HALFcTENsTOm", "PASTrONEdTWO", "SEVENpTHREEk", "FOURhSIXwTEN",

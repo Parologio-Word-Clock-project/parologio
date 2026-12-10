@@ -26,7 +26,7 @@
 #include "personal_defaults.h"
 #endif
 #ifndef DEFAULT_LAYOUT
-#define DEFAULT_LAYOUT "it2"
+#define DEFAULT_LAYOUT "it3"
 #define DEFAULT_EXTRA {"", "", "AUGURI", "BUON NATALE", "ANNO TI AMO"}
 #define DEFAULT_EVENTS "BUON NATALE|24|12|3|FF2030|2\nBUON ANNO|31|12|2|FFC400|0\nTI AMO|14|2|1|FF2E63|0"
 #define DEFAULT_OTA_PASS ""
