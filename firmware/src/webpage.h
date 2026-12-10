@@ -223,8 +223,8 @@ for(const id of["nf","nt"]){const s=$(`[data-k=${id}]`);for(let h=0;h<24;h++)s.a
 function toast(t){const e=$("#toast");e.textContent=T(t||"Salvato");e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1300)}
 async function set(k,v){busy=1;try{const r=await fetch(`/api/set?${k}=${encodeURIComponent(v)}`);apply(await r.json());toast()}catch(e){toast("Errore")}busy=0}
 async function act(p){await fetch("/api/"+p);toast("Ok");}
-// stessa disposizione del file del frontale (parologio_frontale_pmm.scad)
-function placeWords(txt,segs){const W=txt.toUpperCase().split(/\s+/).filter(Boolean),out=segs.map(()=>""),drop=[];let z=0,pos=0;
+// stessa disposizione del file del frontale (parologio_frontale_pmm.scad): solo le zone sotto l'ora (dalla riga 9)
+function placeWords(txt,segsAll){const segs=segsAll.map(s=>s[0]<8?[s[0],s[1],0]:s),W=txt.toUpperCase().split(/\s+/).filter(Boolean),out=segs.map(()=>""),drop=[];let z=0,pos=0;
  for(const w of W){if(w=="/"){if(pos>0){z++;pos=0}continue}const n=[...w].length;
   for(;;){if(z>=segs.length||Math.max(0,...segs.slice(z).map(s=>s[2]))<n){drop.push(w);break}
    const gap=pos>0?1:0;if(pos+gap+n<=segs[z][2]){out[z]+=(gap?" ":"")+w;pos+=gap+n;break}z++;pos=0}}

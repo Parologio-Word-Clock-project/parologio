@@ -10,30 +10,30 @@
 //  (Frontale e parole extra -> Parole extra): il firmware le dispone allo stesso modo.
 // =====================================================================
 
-/* [Quadrante] */
-// Lingua delle parole dell'ora
+/* [Quadrante · Clock face] */
+// IT: lingua delle parole dell'ora (IT = italiano, EN = inglese) · EN: language of the time words (IT = Italian, EN = English)
 lingua = "IT"; // [IT, EN]
 
-/* [Parole extra] */
-// Parole personali (nomi, auguri, feste). Riempiono in ordine le zone libere: IT 38 lettere, EN 35. Separale con uno spazio; "/" va a capo nella zona successiva.
+/* [Parole extra · Extra words] */
+// IT: parole personali (nomi, auguri, feste). Riempiono in ordine le righe libere sotto l'ora, fino a 33 lettere. Separale con uno spazio; "/" passa alla zona successiva. Scrivile uguali nella pagina web dell'orologio. · EN: your own words (names, greetings, holidays). They fill the free rows below the time in reading order, up to 33 letters. Separate them with a space; "/" jumps to the next area. Type the same words in the clock's web page.
 parole_extra = "AUGURI BUON NATALE ANNO TI AMO";
-// Cosa mettere nelle celle che non contengono parole
+// IT: cosa mettere nelle celle libere: casuale = lettere a caso, ripeti parole = le tue lettere ripetute, punto = un puntino · EN: what goes in the empty cells: casuale = random letters, ripeti parole = your letters repeated, punto = a small dot
 riempitivo = "casuale"; // [casuale, ripeti parole, punto]
 
-/* [Aspetto] */
-// Font delle lettere (deve avere le lettere accentate per l'italiano)
+/* [Aspetto · Look] */
+// IT: font delle lettere; per l'italiano scegline uno con le lettere accentate (È) · EN: letter font; for Italian pick one with accented letters (È)
 font_lettere = "Liberation Sans:style=Bold"; // font
-// Altezza delle lettere in mm
+// IT: altezza delle lettere in mm · EN: letter height in mm
 altezza_lettere = 9; // [6:0.5:11]
-// Colore della cornice
+// IT: colore della cornice nell'anteprima e nel 3MF · EN: frame color in the preview and in the 3MF
 colore_frontale = "#1A1A1A"; // color
-// Colore delle lettere (consigliato PLA traslucido o naturale)
+// IT: colore delle lettere (consigliato PLA traslucido o naturale) · EN: letter color (translucent or natural PLA recommended)
 colore_lettere = "#DCE3E6"; // color
-// Colore del diffusore, il velo dietro le lettere (consigliato PLA bianco)
+// IT: colore del diffusore, il velo da 0,6 mm dietro le lettere (consigliato PLA bianco) · EN: diffuser color, the 0.6 mm layer behind the letters (white PLA recommended)
 colore_diffusore = "#FFFFFF"; // color
 
-/* [Esportazione] */
-// Parti da generare
+/* [Esportazione · Export] */
+// IT: parti da generare: frontale completo (3 colori, per AMS) oppure solo cornice / solo lettere / solo diffusore (un pezzo alla volta, senza AMS) · EN: parts to generate: frontale completo = full front (3 colors, for AMS); solo cornice = frame only, solo lettere = letters only, solo diffusore = diffuser only (one part at a time, without AMS)
 parte = "frontale completo"; // [frontale completo, solo cornice, solo lettere, solo diffusore]
 
 /* [Hidden] */
@@ -65,8 +65,10 @@ ROWS_IT = ["SONOrLE_____", "ÈL'UNADUETRE", "QUATTROcOTTO", "CINQUESETTEa", "NOV
            "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"];
 ROWS_EN = ["ITlISaTWENTY", "FIVEtQUARTER", "HALFcTENsTOm", "PASTrONEdTWO", "SEVENpTHREEk", "FOURhSIXwTEN",
            "FIVEbEIGHT__", "ELEVENfNINEg", "TWELVEn_____", "O'CLOCKu____", "____________", "____________"];
-SEG_IT = [[0, 7, 5], [8, 9, 3], [9, 6, 6], [10, 0, 12], [11, 0, 12]];
-SEG_EN = [[6, 10, 2], [8, 7, 5], [9, 8, 4], [10, 0, 12], [11, 0, 12]];
+// Zone per le parole extra: solo quelle sotto l'ora, cosi' le frasi restano insieme in basso
+// (le celle libere in alto, IT riga 1 e EN riga 7, ricevono lettere di riempimento)
+SEG_IT = [[8, 9, 3], [9, 6, 6], [10, 0, 12], [11, 0, 12]];
+SEG_EN = [[8, 7, 5], [9, 8, 4], [10, 0, 12], [11, 0, 12]];
 ROWS = lingua == "EN" ? ROWS_EN : ROWS_IT;
 SEG = lingua == "EN" ? SEG_EN : SEG_IT;
 FILL = "RBTKPFZGHMVCLDSNU";
