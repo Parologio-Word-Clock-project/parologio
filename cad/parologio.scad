@@ -70,7 +70,7 @@ $fn = 40;
 // Griglie: MAIUSCOLE = parole dell'ora, minuscole = riempimento, "_" = zona extra
 // (identiche al firmware, file firmware/src/layout.h)
 LAYOUTS = [
-  ["italiano", ["SONOrLEbDUEt", "ÈsL'kUNAzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
+  ["italiano", ["SONOrLEbDUEt", "ÈsL'UNAkzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
                 "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"],
    [[0, 0, 0], [8, 9, 3], [9, 6, 6], [10, 0, 12], [11, 0, 12]]],
   ["italiano_dic2026", ["SONOrLE_____", "ÈL'UNADUETRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",

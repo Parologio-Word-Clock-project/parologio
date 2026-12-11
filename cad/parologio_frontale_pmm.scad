@@ -61,7 +61,7 @@ ldr_x = 18;
 //  Griglie: MAIUSCOLE = parole dell'ora, minuscole = riempimento,
 //  "_" = celle libere per le parole extra (uguali al firmware, layout.h)
 // --------------------------------------------------------------------
-ROWS_IT = ["SONOrLEbDUEt", "ÈsL'kUNAzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
+ROWS_IT = ["SONOrLEbDUEt", "ÈsL'UNAkzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
            "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"];
 ROWS_EN = ["ITlISaTWENTY", "FIVEtQUARTER", "HALFcTENsTOm", "PASTrONEdTWO", "SEVENpTHREEk", "FOURhSIXwTEN",
            "FIVEbEIGHT__", "ELEVENfNINEg", "TWELVEn_____", "O'CLOCKu____", "____________", "____________"];
