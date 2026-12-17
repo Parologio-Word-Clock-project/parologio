@@ -33,8 +33,10 @@ colore_lettere = "#DCE3E6"; // color
 colore_diffusore = "#FFFFFF"; // color
 
 /* [Esportazione · Export] */
-// IT: parti da generare: frontale completo (3 colori, per AMS) oppure solo cornice / solo lettere / solo diffusore (un pezzo alla volta, senza AMS) · EN: parts to generate: frontale completo = full front (3 colors, for AMS); solo cornice = frame only, solo lettere = letters only, solo diffusore = diffuser only (one part at a time, without AMS)
-parte = "frontale completo"; // [frontale completo, solo cornice, solo lettere, solo diffusore]
+// IT: parti da generare: frontale completo (3 colori, per AMS) oppure solo cornice / solo lettere / solo diffusore (un pezzo alla volta, senza AMS). copertura = lastrina sottile da calzare sopra un frontale gia' stampato (rovinato o da cambiare colore): stesse parole e stesso font del frontale, 2 colori · EN: parts to generate: frontale completo = full front (3 colors, for AMS); solo cornice = frame only, solo lettere = letters only, solo diffusore = diffuser only (one part at a time, without AMS). copertura = cover, a thin plate that slips over an already printed front (damaged, or to change color): same words and font as that front, 2 colors
+parte = "frontale completo"; // [frontale completo, solo cornice, solo lettere, solo diffusore, copertura]
+// IT: solo per la copertura: spessore della lastrina (0,2 = 1 strato, 0,4 = 2 strati, copre meglio). Il bordino scende per tutti i 18,8 mm del fianco: se lo vuoi piu' corto taglialo · EN: cover only: plate thickness (0.2 = 1 layer, 0.4 = 2 layers, hides more). The rim runs the full 18.8 mm of the side: trim it if you want it shorter
+spessore_copertura = 0.4; // [0.2, 0.4]
 
 /* [Hidden] */
 $fn = 32;
@@ -173,9 +175,33 @@ module diffusore() {
     for (r = [0 : N - 1], c = [0 : N - 1]) translate([cx(c) - s / 2, cy(r) - s / 2]) square([s, s]);
 }
 
+// Copertura: lastrina + bordino che calza sui fianchi del frontale (gioco 0,2 mm per lato)
+cover_wall = 0.8;
+cover_gap = 0.2;
+module copertura_cornice() {
+  t = spessore_copertura;
+  difference() {
+    union() {
+      linear_extrude(t) rounded_square(OUT + 2 * (cover_gap + cover_wall), r_corner + cover_gap + cover_wall);
+      linear_extrude(t + DEPTH) difference() {
+        rounded_square(OUT + 2 * (cover_gap + cover_wall), r_corner + cover_gap + cover_wall);
+        rounded_square(OUT + 2 * cover_gap, r_corner + cover_gap);
+      }
+    }
+    translate([0, 0, -1]) linear_extrude(t + 2) {
+      letters_2d();
+      translate([ldr_x, -(G / 2 + border / 2)]) circle(d = 5.3);
+    }
+  }
+}
+module copertura_lettere() {
+  linear_extrude(spessore_copertura) intersection() { letters_2d(); square(G, center = true); }
+}
+
 // Modellato visto dal davanti: lo specchio lo rende leggibile stampato a faccia in giu'
 mirror([1, 0, 0]) {
   if (parte == "frontale completo" || parte == "solo cornice")   color(colore_frontale) cornice();
   if (parte == "frontale completo" || parte == "solo lettere")   color(colore_lettere) lettere();
   if (parte == "frontale completo" || parte == "solo diffusore") color(colore_diffusore) diffusore();
+  if (parte == "copertura") { color(colore_frontale) copertura_cornice(); color(colore_lettere) copertura_lettere(); }
 }
