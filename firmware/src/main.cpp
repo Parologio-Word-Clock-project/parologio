@@ -22,8 +22,14 @@
 #include "hour_anims.h"
 
 // Valori iniziali personali (file NON pubblicato, vedi .gitignore)
-#if __has_include("personal_defaults.h")
+#if GRID_H == 12 && __has_include("personal_defaults.h")
 #include "personal_defaults.h"
+#endif
+#if GRID_H == 9   // variante 12x9: solo l'ora, nessuna parola extra
+#define DEFAULT_LAYOUT "it9"
+#define DEFAULT_EXTRA {"", "", "", "", ""}
+#define DEFAULT_EVENTS ""
+#define DEFAULT_OTA_PASS ""
 #endif
 #ifndef DEFAULT_LAYOUT
 #define DEFAULT_LAYOUT "it3"
@@ -57,10 +63,11 @@ struct Settings {
   uint8_t colorMode = CM_FIXED;
   uint32_t colTime = 0xFFB060;     // bianco caldo
   uint32_t colSpecial = 0xFF2040;  // rosso/rosa per le parole speciali
-  bool autoBright = true;
+  bool autoBright = HAS_LDR;
   uint8_t bMin = 6, bMax = 160, bManual = 90;
   uint16_t ldrDark = 150, ldrBright = 2200;  // mV letti dalla fotoresistenza
   bool sound = true;
+  uint8_t wiring = (WIRING_START_BOTTOM ? 0 : 2) + (WIRING_START_LEFT ? 0 : 1);  // ingresso striscia: 0 basso-sx, 1 basso-dx, 2 alto-sx, 3 alto-dx
   uint8_t hourAnim = hanim::RAINBOW;   // animazione allo scoccare dell'ora (0 = nessuna)
   uint8_t scene = SC_NONE;     // atmosfera di sfondo
   uint8_t palette = 0;         // palette per "un colore per parola"
@@ -141,6 +148,7 @@ void loadSettings() {
   cfg.ldrDark    = prefs.getUShort("ld", cfg.ldrDark);
   cfg.ldrBright  = prefs.getUShort("lb", cfg.ldrBright);
   cfg.sound      = prefs.getBool("snd", cfg.sound);
+  cfg.wiring     = prefs.getUChar("wr", cfg.wiring) & 3;
   cfg.hourAnim   = prefs.getUChar("ha", cfg.hourAnim);   // le versioni vecchie salvavano un si/no: 1 = arcobaleno
   cfg.scene      = prefs.getUChar("sc", cfg.scene);
   cfg.palette    = prefs.getUChar("pl", cfg.palette);
@@ -181,6 +189,7 @@ void saveSettings() {
   prefs.putUShort("lb", cfg.ldrBright);
   prefs.putBool("snd", cfg.sound);
   prefs.putUChar("ha", cfg.hourAnim);
+  prefs.putUChar("wr", cfg.wiring);
   prefs.putUChar("sc", cfg.scene);
   prefs.putUChar("pl", cfg.palette);
   prefs.putUChar("sl", cfg.sceneLevel);
@@ -210,8 +219,9 @@ WebServer server(80);
 WiFiManager wm;
 
 uint16_t xyToIndex(uint8_t x, uint8_t y) {
-  uint8_t p = WIRING_START_BOTTOM ? (GRID_H - 1 - y) : y;  // riga fisica nella catena
-  bool leftToRight = ((p % 2) == 0) == (WIRING_START_LEFT == 1);
+  bool startBottom = (cfg.wiring & 2) == 0, startLeft = (cfg.wiring & 1) == 0;
+  uint8_t p = startBottom ? (GRID_H - 1 - y) : y;  // riga fisica nella catena
+  bool leftToRight = ((p % 2) == 0) == startLeft;
   uint8_t c = leftToRight ? x : (GRID_W - 1 - x);
   return SACRIFICIAL_LEDS + p * GRID_W + c;
 }
@@ -481,6 +491,7 @@ void handleGameState() {
   j.reserve(1000);
   j += "{\"run\":" + String(mode == MODE_GAME && game::running ? 1 : 0) + ",\"g\":" + String(g);
   j += ",\"lang\":\"" + String(LAYOUTS[cfg.layout].lang == LANG_EN ? "en" : "it") + "\"";
+  j += ",\"gw\":" + String(GRID_W) + ",\"gh\":" + String(GRID_H);
   j += ",\"score\":" + String(game::score) + ",\"best\":" + String(best[g]) + ",\"lives\":" + String(game::lives);
   j += ",\"over\":" + String(game::over ? 1 : 0) + ",\"px\":\"";
   char hx[7];
@@ -496,7 +507,7 @@ void handleGameState() {
 
 void handleRoot() { server.send_P(200, "text/html; charset=utf-8", PAGE_HTML); }
 
-// Stato completo in JSON: ora, sensori, impostazioni e i 144 colori per l'anteprima
+// Stato completo in JSON: ora, sensori, impostazioni e i colori delle celle per l'anteprima
 void handleState() {
   struct tm t;
   time_t now = time(nullptr);
@@ -515,12 +526,13 @@ void handleState() {
   j += "{\"time\":\"" + String(ts) + "\",\"ldr\":" + String((int)ldrFiltered) + ",\"bright\":" + String(FastLED.getBrightness());
   j += ",\"rtc\":" + String(rtc::present ? 1 : 0) + ",\"ip\":\"" + WiFi.localIP().toString() + "\"";
   j += ",\"lang\":\"" + String(LAYOUTS[cfg.layout].lang == LANG_EN ? "en" : "it") + "\"";
+  j += ",\"gw\":" + String(GRID_W) + ",\"gh\":" + String(GRID_H);
   j += ",\"cfg\":{\"sc\":" + String(cfg.scene) + ",\"sl\":" + String(cfg.sceneLevel) + ",\"cm\":" + String(cfg.colorMode) + ",\"pl\":" + String(cfg.palette);
   j += ",\"ct\":\"" + hexColor(cfg.colTime) + "\",\"cs\":\"" + hexColor(cfg.colSpecial) + "\"";
   j += ",\"ab\":" + String(cfg.autoBright) + ",\"bmin\":" + String(cfg.bMin) + ",\"bmax\":" + String(cfg.bMax) + ",\"bman\":" + String(cfg.bManual);
   j += ",\"ld\":" + String(cfg.ldrDark) + ",\"lb\":" + String(cfg.ldrBright);
   j += ",\"no\":" + String(cfg.nightOn) + ",\"nf\":" + String(cfg.nightFrom) + ",\"nt\":" + String(cfg.nightTo) + ",\"nl\":" + String(cfg.nightLevel);
-  j += ",\"snd\":" + String(cfg.sound) + ",\"ha\":" + String(cfg.hourAnim) + ",\"fd\":" + String(cfg.fade);
+  j += ",\"snd\":" + String(cfg.sound) + ",\"ha\":" + String(cfg.hourAnim) + ",\"wr\":" + String(cfg.wiring) + ",\"fd\":" + String(cfg.fade);
   j += ",\"gm\":" + String(cfg.games) + ",\"ota\":" + String(cfg.otaPass.length() ? 1 : 0);
   j += ",\"demo\":" + String(mode == MODE_DEMO ? demoStep : 0);
   j += ",\"ly\":\"" + String(LAYOUTS[cfg.layout].id) + "\",\"ex\":[";
@@ -592,6 +604,7 @@ void handleSet() {
   if (has("nt"))   cfg.nightTo = constrain(num("nt"), 0, 23);
   if (has("nl"))   cfg.nightLevel = constrain(num("nl"), 0, 255);
   if (has("snd"))  cfg.sound = num("snd");
+  if (has("wr"))   cfg.wiring = constrain(num("wr"), 0, 3);
   if (has("ha"))   cfg.hourAnim = constrain(num("ha"), 0, hanim::COUNT - 1);
   if (has("fd"))   cfg.fade = num("fd");
   if (has("gm"))   cfg.games = num("gm");

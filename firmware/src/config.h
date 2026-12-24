@@ -18,8 +18,19 @@
 // ---------------------------------------------------------------
 //  Matrice LED
 // ---------------------------------------------------------------
+// 12x12 = orologio quadrato; 12x9 = variante rettangolare (ambiente "variante_12x9" in platformio.ini)
 #define GRID_W 12
+#ifndef GRID_H
 #define GRID_H 12
+#endif
+#if GRID_H != 12 && GRID_H != 9
+#error "Griglie disponibili: 12x12 e 12x9"
+#endif
+
+// 0 = nessuna fotoresistenza montata: la luminosita' parte su "fissa"
+#ifndef HAS_LDR
+#define HAS_LDR 1
+#endif
 
 // LED "sacrificale" del trucco del diodo: e' il primo della catena e resta spento.
 // Metti 0 se colleghi i dati direttamente alla matrice (o usi un 74AHCT125).

@@ -21,7 +21,7 @@ h1{font-size:22px;margin:0;letter-spacing:.5px}
 h1 span{color:var(--acc)}
 #now{color:var(--mut);font-variant-numeric:tabular-nums}
 .face{background:#050505;border-radius:18px;padding:18px;box-shadow:0 10px 40px #0008,inset 0 0 0 1px #222;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;aspect-ratio:1;font-weight:700;
+.grid{display:grid;grid-template-columns:repeat(var(--gw,12),1fr);gap:2px;aspect-ratio:var(--gw,12)/var(--gh,12);font-weight:700;
  font-size:clamp(12px,4.4vw,24px);text-align:center;align-items:center;font-family:"DIN Alternate","Arial Narrow",system-ui,sans-serif}
 .grid i{font-style:normal;color:#1d1d1f;transition:color .25s,text-shadow .25s}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
@@ -164,6 +164,8 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
   <button class="btn" id="demo1" onclick="act('test?m=demo&s=1')">Demo: 1 minuto al secondo</button>
   <button class="btn" id="demo5" onclick="act('test?m=demo&s=5')">Demo veloce: 5 minuti al secondo</button>
   <button class="btn" onclick="act('test?m=stop')">Torna all'ora</button></div>
+ <div class="row" style="margin-top:12px"><label>Ingresso della striscia<small>angolo dove entra il filo dati, guardando i LED dal davanti</small></label>
+  <select data-k="wr"><option value="0">In basso a sinistra</option><option value="1">In basso a destra</option><option value="2">In alto a sinistra</option><option value="3">In alto a destra</option></select></div>
  <div class="row" style="margin-top:12px"><label>Password aggiornamenti WiFi<small id="otaSt"></small></label>
   <input type="password" id="op" placeholder="nuova password" style="width:10em"><button class="btn small" onclick="setOta()">Salva</button></div>
 </details>
@@ -175,7 +177,9 @@ input[type=text],input[type=number],input[type=password]{background:#1f222b;colo
 const SC=[["Nessuna","&#9898;"],["Caminetto","&#128293;"],["Neve","&#10052;&#65039;"],["Pioggia digitale","&#128187;"],["Cielo stellato","&#10024;"],["Aurora","&#127756;"]];
 const CM=["Fisso","Per parola","Arcobaleno","Fiamma"];
 const $=s=>document.querySelector(s),g=$("#grid");let S={},cells=[],busy=0;
-for(let n=0;n<144;n++){const i=document.createElement("i");g.appendChild(i);cells.push(i)}
+function grid(w,h){if(cells.length==w*h)return;g.style.setProperty("--gw",w);g.style.setProperty("--gh",h);g.innerHTML="";cells=[];
+ for(let n=0;n<w*h;n++){const i=document.createElement("i");g.appendChild(i);cells.push(i)}}
+grid(12,12);
 const MEL=["nessuna","Tanti auguri","Jingle Bells"];let evKey="",exKey="",lyKey="";
 function letters(cs){cs.forEach((c,i)=>{const e=cells[i];let t=c;e.className="";
  if(t[0]=="+"){t=t.slice(1)}else if(t[0]=="-"){t=t.slice(1);e.className="f"}
@@ -239,9 +243,10 @@ document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k;
  e.onchange=()=>set(k,e.type=="checkbox"?(e.checked?1:0):e.value)});
 function boost(h){const n=parseInt(h,16);if(!n)return null;let r=n>>16,gg=n>>8&255,b=n&255;const m=Math.max(r,gg,b),f=255/m;
  const k=Math.sqrt(m/255)*f;return`rgb(${Math.min(255,r*k)|0},${Math.min(255,gg*k)|0},${Math.min(255,b*k)|0})`}
-function paint(px){for(let i=0;i<144;i++){const c=boost(px.substr(i*6,6)),e=cells[i];
+function paint(px){for(let i=0;i<cells.length;i++){const c=boost(px.substr(i*6,6)),e=cells[i];
  if(c){e.style.color=c;e.style.textShadow=`0 0 10px ${c}`}else{e.style.color="";e.style.textShadow=""}}}
-function apply(s){S=s;const c=s.cfg;useLang(s.lang);
+function apply(s){S=s;const c=s.cfg;useLang(s.lang);grid(s.gw,s.gh);
+ const ext=s.layouts.some(l=>l.seg.some(x=>x[2]));document.querySelectorAll('[data-c="Frontale e parole extra"],[data-c="Giorni speciali"]').forEach(d=>d.style.display=ext?"":"none");
  $("#now").textContent=T(s.time);$("#ldr").textContent=s.ldr;$("#ldv").textContent=c.ld;$("#lbv").textContent=c.lb;
  $("#info").textContent=`${T("Luminosità attuale")} ${s.bright} · RTC ${T(s.rtc?"presente":"assente")} · ${s.ip}`;
  [["#scene","sc"],["#cm","cm"]].forEach(([q,k])=>[...$(q).children].forEach((b,i)=>b.classList.toggle("on",i==c[k])));
@@ -285,8 +290,8 @@ h1{font-size:19px;margin:0}h1 span{color:var(--acc)}
 .g{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:7px 4px;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .g b{font-size:19px}.g.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .scr{grid-area:sc;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
-.screen{width:min(100cqw,100cqh);height:min(100cqw,100cqh);background:#050505;border-radius:14px;padding:8px;box-shadow:inset 0 0 0 1px #222;touch-action:none}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(12,1fr);gap:3px;width:100%;height:100%}
+.screen{width:min(100cqw,100cqh*var(--gw,12)/var(--gh,12));aspect-ratio:var(--gw,12)/var(--gh,12);background:#050505;border-radius:14px;padding:8px;box-shadow:inset 0 0 0 1px #222;touch-action:none}
+.grid{display:grid;grid-template-columns:repeat(var(--gw,12),1fr);grid-template-rows:repeat(var(--gh,12),1fr);gap:3px;width:100%;height:100%}
 .grid i{border-radius:3px;background:#141416}
 .info{grid-area:inf;display:flex;justify-content:space-between;align-items:center;color:var(--mut);gap:8px}
 .info b{color:var(--tx);font-size:19px;font-variant-numeric:tabular-nums}
@@ -320,7 +325,9 @@ const G=[["Serpente","&#128013;","Frecce per girare. Mangia i puntini rossi, non
  ["Mattoni","&#129521;","&#9664;&#9654; muovi la racchetta (tieni premuto). Rompi tutti i mattoni, 3 vite."]];
 G[2][1]="&#127955;";
 const $=s=>document.querySelector(s);let st={},cells=[];
-for(let i=0;i<144;i++){const e=document.createElement("i");$("#grid").appendChild(e);cells.push(e)}
+function grid(w,h){if(cells.length==w*h)return;const s=$(".scr").style;s.setProperty("--gw",w);s.setProperty("--gh",h);$("#grid").innerHTML="";cells=[];
+ for(let i=0;i<w*h;i++){const e=document.createElement("i");$("#grid").appendChild(e);cells.push(e)}}
+grid(12,12);
 G.forEach((g,i)=>{const b=document.createElement("button");b.className="g";b.innerHTML=`<b>${g[1]}</b><span>${g[0]}</span>`;b.onclick=()=>send("S",i);$("#games").appendChild(b)});
 function send(k,g){fetch(`/api/game?k=${k}`+(g!==undefined?`&g=${g}`:""),{keepalive:true}).catch(()=>{})}
 const REP={L:110,R:110,D:90};
@@ -335,9 +342,9 @@ scr.addEventListener("pointerup",e=>{const dx=e.clientX-sx,dy=e.clientY-sy;
  send(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"D":"U"))});
 const KEYS={ArrowLeft:"L",ArrowRight:"R",ArrowUp:"U",ArrowDown:"D"," ":"A",Enter:"S"};
 addEventListener("keydown",e=>{const k=KEYS[e.key];if(k){e.preventDefault();send(k)}});
-function paint(px){for(let i=0;i<144;i++){const h=px.substr(i*6,6),e=cells[i];
+function paint(px){for(let i=0;i<cells.length;i++){const h=px.substr(i*6,6),e=cells[i];
  if(h=="000000"){e.style.background="";e.style.boxShadow=""}else{e.style.background="#"+h;e.style.boxShadow=`0 0 8px #${h}`}}}
-async function poll(){try{const s=await (await fetch("/api/gstate")).json();st=s;useLang(s.lang);
+async function poll(){try{const s=await (await fetch("/api/gstate")).json();st=s;useLang(s.lang);grid(s.gw,s.gh);
  [...$("#games").children].forEach((b,i)=>b.classList.toggle("on",s.run&&i==s.g));
  $("#sc").textContent=s.score;$("#hi").textContent=s.best;
  $("#msg").textContent=!s.run?T("Scegli un gioco"):s.over?T("Fine! AZIONE per rigiocare"):(s.lives?"❤️".repeat(s.lives):"");
@@ -372,7 +379,7 @@ const EN={
 "Notte":"Night","Modalità notte":"Night mode","solo l'ora, senza atmosfera né melodie":"time only, no ambience or melodies",
 "Dalle":"From","alle":"to","Luminosità di notte":"Night brightness","0 = orologio spento durante la notte.":"0 = clock off during the night.",
 "Altro":"More","Melodie nei giorni speciali":"Melodies on special days","alle 10 e alle 20":"at 10:00 and 20:00",
-"Festa allo scoccare dell'ora":"Party on the hour","Fuochi d'artificio":"Fireworks","Onde":"Waves","Spirale":"Spiral","Coriandoli":"Confetti","Tenda colorata":"Colour curtain","Cuore":"Heart","A sorpresa":"Surprise",
+"Festa allo scoccare dell'ora":"Party on the hour","Ingresso della striscia":"Strip input","angolo dove entra il filo dati, guardando i LED dal davanti":"corner where the data wire enters, looking at the LEDs from the front","In basso a sinistra":"Bottom left","In basso a destra":"Bottom right","In alto a sinistra":"Top left","In alto a destra":"Top right","Fuochi d'artificio":"Fireworks","Onde":"Waves","Spirale":"Spiral","Coriandoli":"Confetti","Tenda colorata":"Colour curtain","Cuore":"Heart","A sorpresa":"Surprise",
 "Zona per zona":"Area by area","Nuovo giorno speciale":"New special day","giorni":"days","Dissolvenza tra i minuti":"Fade between minutes",
 "Giochi":"Games","il telefono come joystick":"your phone as a joystick","Serpente, Blocchi, Mattoni: il telefono fa da joystick":"Snake, Blocks, Bricks: your phone is the joystick",
 "Tutte le parole":"All words","Cablaggio righe":"Row wiring","Torna all'ora":"Back to the time",

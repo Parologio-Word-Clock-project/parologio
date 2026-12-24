@@ -175,7 +175,7 @@ static void draw(CRGB fr[][GRID_W]) {
 
 // ======================= MATTONI =======================
 namespace bricks {
-static const uint8_t TOP = 1, ROWS = 4, PW = 3;
+static const uint8_t TOP = 1, ROWS = GRID_H > 9 ? 4 : 3, PW = 3;
 static bool br[ROWS][GRID_W];
 static int8_t bx, by, dx, dy, pad;
 static uint16_t stepMs;
@@ -225,7 +225,7 @@ static void update() {
   if (!any) { level++; stepMs = max(80, stepMs - 20); fill(); serve(); bip(2000, 150); }
 }
 static void draw(CRGB fr[][GRID_W]) {
-  static const uint32_t RC[ROWS] = {0xFF2E63, 0xFF8A00, 0xFFD000, 0x7CFF00};
+  static const uint32_t RC[4] = {0xFF2E63, 0xFF8A00, 0xFFD000, 0x7CFF00};
   for (uint8_t r = 0; r < ROWS; r++)
     for (uint8_t x = 0; x < GRID_W; x++) if (br[r][x]) fr[TOP + r][x] = CRGB(RC[r]).nscale8(170);
   for (uint8_t i = 0; i < lives; i++) fr[0][i] = CRGB(255, 0, 40).nscale8(90);   // vite in alto a sinistra

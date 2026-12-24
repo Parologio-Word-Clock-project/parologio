@@ -21,10 +21,15 @@ pagina di controllo dal telefono, atmosfere animate e minigiochi.
 - **Festa allo scoccare dell'ora**: arcobaleno, fuochi d'artificio, onde, spirale, coriandoli, tenda colorata, cuore o a sorpresa
 - **Modalità demo** (1 o 5 minuti al secondo) per foto e video
 
+## Varianti
+- **12×12**: l'orologio stampato in 3D, con zone extra (ambiente firmware `supermini`)
+- **12×9 in legno**: rettangolare, solo l'ora, lettere fresate dal retro e invisibili da spento (ambiente `variante_12x9`, file in [cad/legno_12x9](cad/legno_12x9/LEGGIMI.md)) — in sviluppo
+
 ## Struttura
 ```
 cad/        parologio_frontale_pmm.scad: frontale per MakerWorld (Parametric Model Maker)
             parologio.scad: tutte le parti (frontale, scatola, retro)
+            legno_12x9/: DXF per il frontale in legno 12x9
 firmware/   progetto PlatformIO per ESP32-C3 SuperMini
 docs/       guida di montaggio, schema dei collegamenti
 ```

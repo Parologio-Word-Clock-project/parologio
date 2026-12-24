@@ -143,6 +143,9 @@ Da sinistra: **E**mettitore – **B**ase – **C**ollettore.
 2. Guarda il retro **dal lato LED** (quello con le linee incise). La scritta **IN** è in basso a sinistra.
 3. Incolla i pezzi tra le linee guida, **con le frecce stampate sulla striscia nello stesso verso
    delle frecce incise**: la riga in basso va verso destra, quella sopra verso sinistra, e così via a serpentina.
+   Se hai già saldato partendo da un altro angolo (per esempio in alto a destra), non dissaldare:
+   nella pagina web, in *Prove e strumenti → Ingresso della striscia*, scegli l'angolo in cui entra il filo dati
+   e controlla con *Cablaggio righe*.
 4. Alle estremità salda i ponticelli rigidi del kit tra una riga e la successiva:
    **5V–5V, GND–GND, DO→DI** (3 fili × 11 passaggi = 33 ponticelli).
 5. All'inizio (IN, in basso a sinistra) salda 3 fili lunghi circa 15 cm e falli correre lungo il bordo

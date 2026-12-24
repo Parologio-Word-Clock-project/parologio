@@ -2,9 +2,10 @@
 // Copyright (C) 2026 andreasaccomani - Parologio
 #pragma once
 #include <Arduino.h>
+#include "config.h"
 
 // ---------------------------------------------------------------
-//  Griglie 12x12 (una per lingua/versione del frontale)
+//  Griglie 12x12 (una per lingua/versione del frontale) e variante 12x9
 //
 //  MAIUSCOLE = parole dell'ora, minuscole = lettere di riempimento (mai accese),
 //  '_' = celle "extra" scelte da chi stampa (riempite dalle impostazioni).
@@ -32,6 +33,15 @@ enum EnWord : uint8_t {
   EN_COUNT
 };
 
+#if GRID_H == 9
+// --- Italiano 12x9: solo l'ora, senza zone extra (pensato per il frontale in legno) ---
+static const WordPos IT_9_WORDS[IT_COUNT] = {
+  {0, 0, 4}, {0, 5, 2}, {0, 8, 1}, {0, 10, 2},
+  {1, 0, 3}, {1, 3, 3}, {1, 6, 3}, {2, 0, 7}, {3, 0, 6}, {1, 9, 3}, {2, 7, 5}, {5, 0, 4},
+  {5, 5, 4}, {4, 0, 5}, {3, 6, 6}, {4, 6, 6},
+  {5, 11, 1}, {6, 0, 4}, {6, 5, 5}, {8, 0, 5}, {8, 5, 6}, {6, 10, 2}, {7, 0, 6}, {7, 7, 5},
+};
+#else
 // --- Italiano v1: il primo frontale stampato (È L' a fine prima riga) ---
 static const WordPos IT_V1_WORDS[IT_COUNT] = {
   {0, 0, 4}, {0, 5, 2}, {0, 8, 1}, {0, 10, 2},
@@ -63,17 +73,25 @@ static const WordPos EN_WORDS[EN_COUNT] = {
   {5, 9, 3}, {7, 0, 6}, {8, 0, 6}, {9, 0, 7},
 };
 
+#endif
+
 struct Layout {
   const char *id;          // usato nelle impostazioni
   const char *name;        // mostrato nella pagina
   Lang lang;
-  const char *rows[12];
+  const char *rows[GRID_H];
   const WordPos *words;
   uint8_t wordCount;
   Segment extras[5];
 };
 
 static const Layout LAYOUTS[] = {
+#if GRID_H == 9
+  {"it9", "Italiano 12x9", LANG_IT,
+   {"SONO LE È L'", "UNADUETRESEI", "QUATTROSETTE", "CINQUEUNDICI", "DIECI DODICI", "OTTO NOVE  E",
+    "MENO DIECIUN", "QUARTO MEZZA", "VENTICINQUE "},
+   IT_9_WORDS, IT_COUNT, {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
+#else
   {"it3", "Italiano", LANG_IT,
    {"SONOrLEbDUEt", "ÈsL'UNAkzTRE", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECISEI", "UNDICIDODICI",
     "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"},
@@ -90,6 +108,7 @@ static const Layout LAYOUTS[] = {
    {"SONOrLEbÈtL'", "UNADUETRESEI", "QUATTROcOTTO", "CINQUESETTEa", "NOVEDIECIrtp", "UNDICIDODICI",
     "EsMENOrDIECI", "VENTICINQUEl", "UNzQUARTO___", "MEZZAf______", "____________", "____________"},
    IT_V1_WORDS, IT_COUNT, {{0, 0, 0}, {8, 9, 3}, {9, 6, 6}, {10, 0, 12}, {11, 0, 12}}},
+#endif
 };
 static const uint8_t LAYOUT_COUNT = sizeof(LAYOUTS) / sizeof(LAYOUTS[0]);
 
